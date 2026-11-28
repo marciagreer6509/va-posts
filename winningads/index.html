@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>WinningAds.tv: full inventory study</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23ff3d5a'/><path d='M9 10l7 6-7 6zM16 10l7 6-7 6z' fill='white'/></svg>">
+<style>
+:root{--bg:#0d0f13;--card:#161a21;--line:#262c36;--tx:#e8ebf0;--mut:#8b93a1;--v:#ff3d5a;--i:#3db8ff;--acc:#ffd23d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.w{max-width:1400px;margin:0 auto;padding:24px 20px 80px}h1{font-size:28px;margin:0 0 4px}h2{font-size:18px;margin:34px 0 10px}.mut{color:var(--mut)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:18px 0}.k{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}.k b{display:block;font-size:26px}.k span{color:var(--mut);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card h3{margin:0 0 10px;font-size:15px}.bar{display:grid;grid-template-columns:190px 1fr 70px;gap:8px;align-items:center;margin:3px 0;font-size:12.5px}.bar .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{height:14px;background:#0f1217;border-radius:3px;display:flex;overflow:hidden}.track i{display:block;height:100%}.n{text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+.lg{font-size:12px;color:var(--mut);margin-bottom:8px}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
+.cols{display:flex;align-items:flex-end;gap:3px;height:170px;border-bottom:1px solid var(--line)}.cols div{flex:1;background:var(--acc);border-radius:2px 2px 0 0;position:relative;min-width:3px}.cols div:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#000;padding:3px 6px;border-radius:4px;font-size:11px;white-space:nowrap;z-index:2}
+.ax{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:4px}
+.find{background:#1d2633;border-left:3px solid var(--acc);padding:12px 14px;border-radius:6px;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{position:sticky;top:0;background:#1b2029;cursor:pointer;user-select:none;white-space:nowrap}th:hover{color:var(--acc)}
+td.num{text-align:right;font-variant-numeric:tabular-nums}.tw{max-height:640px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+input{background:#0f1217;border:1px solid var(--line);color:var(--tx);padding:8px 10px;border-radius:6px;width:320px;margin:0 8px 8px 0}
+.tabs button{background:#1b2029;color:var(--tx);border:1px solid var(--line);padding:7px 14px;border-radius:6px;cursor:pointer;margin:0 6px 8px 0}.tabs button.on{background:var(--acc);color:#000;border-color:var(--acc)}
+a{color:var(--i)}code{background:#0f1217;padding:2px 5px;border-radius:4px}pre{background:#0f1217;border:1px solid var(--line);padding:12px;border-radius:8px;overflow:auto;font-size:12.5px}
+</style></head><body><div class="w">
+<h1>WinningAds.tv — what's inside, counted</h1>
+<div class="mut" id="sub"></div>
+<div class="kpis" id="kpis"></div>
+<div class="find" id="finds"></div>
+
+<h2>When do they update?</h2>
+<div class="grid">
+ <div class="card"><h3>Ads added per week</h3><div class="cols" id="wk"></div><div class="ax" id="wkax"></div></div>
+ <div class="card"><h3>Ads added per day, last 45 days</h3><div class="cols" id="dy"></div><div class="ax" id="dyax"></div></div>
+</div>
+
+<h2>What they focus on</h2>
+<div class="grid">
+ <div class="card"><h3>Category: videos vs images</h3><div class="lg"><i style="background:var(--v)"></i>video<i style="background:var(--i)"></i>image</div><div id="cat"></div></div>
+ <div class="card"><h3>Ad format / hook (the site's own AI tags)</h3><div id="fmt"></div></div>
+ <div class="card"><h3>Product niche tags</h3><div id="niche"></div></div>
+ <div class="card"><h3>Who the ad shows (audience tags)</h3><div id="aud"></div><h3 style="margin-top:16px">Where it's filmed</h3><div id="sett"></div></div>
+ <div class="card"><h3>When the ads first started running on Meta</h3><div class="cols" id="st"></div><div class="ax" id="stax"></div></div>
+ <div class="card"><h3>CTA button</h3><div id="cta"></div><h3 style="margin-top:16px">Placements</h3><div id="plat"></div></div>
+</div>
+
+<h2>The database</h2>
+<div class="tabs"><button data-t="prod" class="on">Products</button><button data-t="store">Stores (domains)</button><button data-t="page">Facebook pages</button></div>
+<input id="q" placeholder="Search…"><span class="mut" id="cnt"></span>
+<div class="tw"><table id="tb"></table></div>
+<p class="mut">Tables show the top 3,000 products, top 1,500 stores and top 1,500 pages. The full lists are in the downloads at the bottom. "Product" means the landing page each ad sends people to: a /products/ link when there is one, otherwise the store's advertorial or lander path. "FB pages" counts how many different Facebook pages run ads for that product (whitelisted creator and persona pages show up here).</p>
+
+<h2>Getting all of it onto the Beast</h2>
+<div class="card" id="dl"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),f=n=>n.toLocaleString('en-US');
+fetch('data.json').then(r=>r.json()).then(D=>{
+const last=new Date(D.last);
+$('#sub').innerHTML=`Pulled from the site's own public database on 28 Nov 2026, 18:42 UTC: every ad, ${f(D.N)} rows. Source on every row = Meta Ad Library.`;
+const K=[[f(D.N),'ads in total (all from the Meta Ad Library)'],[f(D.V),'videos ('+Math.round(D.V/D.N*100)+'%)'],[f(D.I),'images ('+Math.round(D.I/D.N*100)+'%)'],[f(D.nprod),'distinct products / landers'],[f(D.nstore),'stores (domains)'],[f(D.npage),'Facebook pages running them'],[D.last.slice(0,16).replace('T',' ')+' UTC','last update (newest ad added)'],[D.first.slice(0,10),'first ad added']];
+$('#kpis').innerHTML=K.map(k=>`<div class="k"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+$('#finds').innerHTML=`<b>What we found</b><br>
+• <b>Updated daily, in one batch around 15:00–16:00 UTC.</b> Last update ${D.last.slice(0,16).replace('T',' ')} UTC today (${f(D.todayN)} ads). Since 18 Nov they add about 500–600 a day; before that it was 200–500. Nothing was added 12–17 Nov.<br>
+• <b>The "active" flag is stale.</b> It reads ${f(D.active)} of ${f(D.N)} active, but on about 91% of rows "last seen" equals the day the ad was added, so they don't re-check old ads.<br>
+• <b>What it's made of:</b> mostly US direct-response ecom. Health/supplements, beauty/skincare and apparel lead; 24% of rows have no category. Formats: text overlay + problem callout + product demo + voiceover-over-B-roll + UGC.<br>
+• <b>Advertorial-heavy:</b> many top "products" are /pages/advertorial or lander paths (PureFlow, Hike Balance, Nexa, Relivex, RYZE), not product pages. Ads run from creator and persona pages ("Sarah Mitchell", "Linnea Maja"), not the brand page.<br>
+• <b>All media is on their own CDN</b> (media.winningads.tv, Cloudflare), so they downloaded every file and don't link to Facebook. Average video is about 12 MB; the full set is about 390 GB.`;
+const mx=a=>Math.max(...a);
+const bars=(el,rows,two)=>{const m=mx(rows.map(r=>two?r[1]+r[2]:r[1]));$(el).innerHTML=rows.map(r=>two?`<div class="bar"><span class="t" title="${r[0]}">${r[0]}</span><span class="track"><i style="width:${r[1]/m*100}%;background:var(--v)"></i><i style="width:${r[2]/m*100}%;background:var(--i)"></i></span><span class="n">${f(r[1]+r[2])}</span></div>`:`<div class="bar"><span class="t" title="${r[0]}">${r[0]}</span><span class="track"><i style="width:${r[1]/m*100}%;background:var(--acc)"></i></span><span class="n">${f(r[1])}</span></div>`).join('')};
+bars('#cat',D.cats,1);bars('#fmt',D.fmt.slice(0,22));bars('#niche',D.niche.slice(0,30));bars('#aud',D.aud.slice(0,14));bars('#sett',D.sett.slice(0,10));bars('#cta',D.cta.slice(0,9));bars('#plat',D.plat);
+const cols=(el,ax,rows)=>{const m=mx(rows.map(r=>r[1]));$(el).innerHTML=rows.map(r=>`<div style="height:${r[1]/m*100}%" data-t="${r[0]}: ${f(r[1])}"></div>`).join('');$(ax).innerHTML=`<span>${rows[0][0]}</span><span>${rows[rows.length-1][0]}</span>`};
+cols('#wk','#wkax',D.week);cols('#dy','#dyax',D.day);cols('#st','#stax',D.start.filter(r=>r[0]>='2025-01'&&r[0]!=='unknown'));
+const T={prod:{h:['Product / lander','Videos','Images','Total','FB pages','Category','First added','Last added','Top tags'],r:D.prods_top.map(r=>[`<a href="${r[10]}" target="_blank" rel="noopener noreferrer">${r[0]}</a>`,r[1],r[2],r[3],r[4],r[5],r[6],r[7],r[9]])},
+store:{h:['Store','Videos','Images','Total','Products'],r:D.stores.map(r=>[r[0],r[1],r[2],r[3],r[4]])},
+page:{h:['Facebook page','Videos','Images','Total','Sends traffic to','Page id'],r:D.pages.map(r=>[r[0],r[1],r[2],r[3],r[4],`<a href="https://www.facebook.com/ads/library/?view_all_page_id=${r[5]}&search_type=page&country=ALL" target="_blank" rel="noopener noreferrer">${r[5]}</a>`])}};
+let cur='prod',sk=3,sd=-1;
+function draw(){const t=T[cur],q=$('#q').value.toLowerCase();let rows=t.r.filter(r=>!q||r.join(' ').toLowerCase().includes(q));
+rows=rows.slice().sort((a,b)=>{const x=a[sk],y=b[sk];return (typeof x==='number'?x-y:String(x).localeCompare(String(y)))*sd});
+$('#cnt').textContent=f(rows.length)+' rows';
+$('#tb').innerHTML='<tr>'+t.h.map((h,i)=>`<th data-i="${i}">${h}${i===sk?(sd<0?' ▼':' ▲'):''}</th>`).join('')+'</tr>'+rows.slice(0,1500).map(r=>'<tr>'+r.map(c=>`<td class="${typeof c==='number'?'num':''}">${typeof c==='number'?f(c):c}</td>`).join('')+'</tr>').join('');
+document.querySelectorAll('#tb th').forEach(th=>th.onclick=()=>{const i=+th.dataset.i;sd=i===sk?-sd:-1;sk=i;draw()})}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cur=b.dataset.t;sk=3;sd=-1;draw()});
+$('#q').oninput=draw;draw();
+$('#dl').innerHTML=`<p><b>Size:</b> ${f(D.V)} videos × ~12 MB ≈ <b>360 GB</b>, plus ${f(D.I)} images × ~1.9 MB ≈ <b>30 GB</b>. That's about <b>390 GB</b>, growing about 6 GB a day.</p>
+<p><b>How:</b> the site reads a public database and keeps every file on its own CDN. One script lists every ad (headline, primary text, tags, landing URL, dates) and downloads each video or image. It resumes where it stopped and skips files it already has. Run it again tomorrow to pick up the new batch.</p>
+<pre>python beast_download.py D:\\research\\winningads --videos-only --category 8 --limit 2000   # sample: 2,000 Health &amp; Medical videos (~24 GB)
+python beast_download.py D:\\research\\winningads                                          # everything (~390 GB)</pre>
+<p>Categories: 1 Apparel · 2 Baby · 3 Beauty · 4 Education · 5 Fitness · 6 Food · 7 Games · 8 Health &amp; Medical · 9 Home · 10 Pets · 11 Travel · 12 Vehicle. It writes <code>ads.json</code> (all text and tags) plus <code>media\\&lt;ad id&gt;.mp4/.jpg</code>. Matching on the ad id joins each file to its row in the CSV.</p>
+<p><b>Script:</b> <a href="beast_download.py">beast_download.py</a></p>`;
+});
+</script></body></html>
