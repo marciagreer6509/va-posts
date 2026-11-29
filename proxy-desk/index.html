@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Proxy Desk — mockup</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M9 22V10h7a4 4 0 0 1 0 8H9' fill='none' stroke='%23d4ff3a' stroke-width='3.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f6f5f1;--panel:#fff;--ink:#141414;--mute:#6b6a66;--line:#e3e1da;--soft:#efede7;--acc:#1f5eff;--ok:#127a3e;--okbg:#e5f4ea;--bad:#b3261e;--badbg:#fbe9e7;--mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;--sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+[data-theme=dark]{--bg:#111110;--panel:#1a1a19;--ink:#ecebe6;--mute:#9a9892;--line:#2c2b29;--soft:#222220;--acc:#6f97ff;--ok:#5fd08b;--okbg:#14301f;--bad:#ff8a80;--badbg:#3a1714}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+.mockbar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px 16px;background:#141414;color:#cfcdc6;font-size:12px}
+.mockbar b{color:#d4ff3a;letter-spacing:.06em}
+.mockbar label{display:flex;gap:6px;align-items:center}
+.mockbar select,.mockbar button{background:#262624;border:1px solid #3a3936;border-radius:6px;padding:3px 8px;color:#eee;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:22px 20px 60px}
+header.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:650;letter-spacing:-.01em;font-size:16px}
+.brand i{width:26px;height:26px;border-radius:7px;background:#111;display:grid;place-items:center}
+.who{display:flex;gap:10px;align-items:center;color:var(--mute);font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--panel);color:var(--ink);font-size:12px}
+.pill.role{font-family:var(--mono);text-transform:uppercase;font-size:11px;letter-spacing:.05em}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.tabs button{background:none;border:0;padding:9px 14px;color:var(--mute);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--ink);border-color:var(--ink);font-weight:600}
+.grid{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.card table{display:block;overflow-x:auto;white-space:nowrap}.card h3{flex-wrap:wrap;gap:8px}}
+.grid>*{min-width:0}.card{min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.card h3{margin:0;font-size:13px;font-weight:600;padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.card .body{padding:16px}
+.f{margin-bottom:14px}.f:last-child{margin-bottom:0}
+.f>label{display:block;font-size:12px;color:var(--mute);margin-bottom:6px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--soft);border-radius:8px;padding:3px;gap:3px}
+.seg button{border:0;background:none;padding:7px 6px;border-radius:6px;cursor:pointer;font-size:13px;color:var(--mute)}
+.seg button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08);font-weight:600}
+.seg button small{display:block;font-size:10.5px;font-weight:400;color:var(--mute);font-family:var(--mono)}
+select.in,input.in{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+input.in:focus,select.in:focus{outline:2px solid var(--acc);outline-offset:-1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:8px;padding:9px 14px;cursor:pointer;font-weight:600}
+.btn.full{width:100%}.btn.ghost{background:var(--panel);color:var(--ink);border-color:var(--line);font-weight:500}
+.btn.sm{padding:5px 10px;font-size:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hint{font-size:12px;color:var(--mute);margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat span{display:block;font-size:11.5px;color:var(--mute)}
+.stat b{font-size:22px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.list{font-family:var(--mono);font-size:12.5px;max-height:430px;overflow:auto}
+.line{display:flex;align-items:center;gap:10px;padding:7px 16px;border-bottom:1px solid var(--line)}
+.line:last-child{border-bottom:0}
+.line .n{color:var(--mute);width:26px;text-align:right;flex:none}
+.line code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cp{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:3px 9px;cursor:pointer;font:12px var(--sans)}
+.cp.done{background:var(--okbg);color:var(--ok);border-color:transparent}
+.empty{padding:46px 20px;text-align:center;color:var(--mute)}
+.empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+.err{margin:16px;padding:12px 14px;border-radius:8px;background:var(--badbg);color:var(--bad);font-size:13px}
+.tag{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--mute);background:var(--soft)}
+.tag.ok{color:var(--ok);background:var(--okbg);border-color:transparent}
+.tag.no{color:var(--bad);background:var(--badbg);border-color:transparent}
+.batchhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:12px;padding:9px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 14px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right}
+.filters{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:center}
+.filters select,.filters input{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:6px 9px;font-size:13px}
+.bar{height:6px;background:var(--soft);border-radius:3px;overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;background:var(--ink)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.login{max-width:360px;margin:9vh auto 0}
+.login .card .body{padding:22px}
+.login h1{font-size:20px;margin:0 0 4px;letter-spacing:-.02em}
+.login p{margin:0 0 20px;color:var(--mute)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;transition:.18s;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.muted{color:var(--mute)}
+.hide{display:none!important}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--ok)}
+.dot.off{background:var(--bad)}
+</style>
+</head>
+<body>
+<div class="mockbar">
+  <b>MOCKUP</b>
+  <label>View as <select id="mRole"><option value="admin">Admin</option><option value="puh">PUH</option><option value="va">VA</option></select></label>
+  <label>Screen <select id="mState"><option value="app">Signed in</option><option value="login">Sign-in</option><option value="loginerr">Sign-in — wrong password</option></select></label>
+  <label>Generator <select id="mGen"><option value="normal">Normal</option><option value="empty">Empty (nothing yet)</option><option value="error">Provider down</option></select></label>
+  <button id="mTheme">Light / Dark</button>
+  <span style="opacity:.6">Sample data only — no real proxy logins on this page.</span>
+</div>
+
+<!-- SIGN-IN -->
+<div class="wrap hide" id="vLogin">
+  <div class="login">
+    <div class="brand" style="margin-bottom:22px"><i><svg width="16" height="16" viewBox="0 0 32 32"><path d="M9 22V10h7a4 4 0 0 1 0 8H9" fill="none" stroke="#d4ff3a" stroke-width="3.6" stroke-linejoin="round"/></svg></i>Proxy Desk</div>
+    <div class="card"><div class="body">
+      <h1>Sign in</h1><p>Residential proxies for the team.</p>
+      <div class="f"><label>Login</label><input class="in" value="va" autocomplete="username"></div>
+      <div class="f"><label>Password</label><input class="in" type="password" value="xxxxxxxx" autocomplete="current-password"></div>
+      <div class="err hide" id="loginErr" style="margin:0 0 14px">Wrong login or password. 3 tries left, then this login is locked for 15 minutes.</div>
+      <button class="btn full" id="doLogin">Sign in</button>
+    </div></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div class="wrap" id="vApp">
+  <header class="top">
+    <div class="brand"><i><svg width="16" height="16" viewBox="0 0 32 32"><path d="M9 22V10h7a4 4 0 0 1 0 8H9" fill="none" stroke="#d4ff3a" stroke-width="3.6" stroke-linejoin="round"/></svg></i>Proxy Desk</div>
+    <div class="who"><span class="pill role" id="whoRole">admin</span><span id="whoName">Admin</span><button class="btn ghost sm" id="signOut">Sign out</button></div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button data-t="gen" class="on">Generate</button>
+    <button data-t="act" class="admin-only">Activity</button>
+    <button data-t="users" class="admin-only">Users</button>
+    <button data-t="prov" class="admin-only">Providers</button>
+  </nav>
+
+  <!-- GENERATE -->
+  <section id="tGen">
+    <div class="stats">
+      <div class="stat"><span>Generated by you today</span><b id="sGen">40</b></div>
+      <div class="stat"><span>Copied by you today</span><b id="sCopy">31</b></div>
+      <div class="stat"><span>Generated by you, all time</span><b id="sAll">1,284</b></div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>New proxies</h3>
+        <div class="body">
+          <div class="f"><label>Provider</label>
+            <div class="seg" id="prov">
+              <button data-v="gonzo" class="on">Gonzo<small>gonzoproxy</small></button>
+              <button data-v="ziny">Ziny<small>ziny.io</small></button>
+              <button data-v="di">DataImpulse<small>dataimpulse</small></button>
+            </div>
+          </div>
+          <div class="f"><label>Country</label>
+            <select class="in" id="country"></select>
+          </div>
+          <div class="f"><label>IP type</label>
+            <div class="seg" id="ses">
+              <button data-v="sticky" class="on">Sticky<small>same IP</small></button>
+              <button data-v="rot">Rotating<small>new IP each request</small></button>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="f" id="lifeBox"><label>Keep IP for</label>
+              <select class="in" id="life"><option>10 min</option><option selected>30 min</option><option>60 min</option><option>120 min</option></select></div>
+            <div class="f"><label>How many</label><input class="in" id="qty" type="number" min="1" max="500" value="10"></div>
+          </div>
+          <div class="f"><label>Format</label>
+            <select class="in" id="fmt">
+              <option value="hpup">host:port:user:pass</option>
+              <option value="url">http://user:pass@host:port</option>
+              <option value="upht">user:pass@host:port</option>
+              <option value="socks">socks5://user:pass@host:port</option>
+            </select></div>
+          <button class="btn full" id="go">Generate 10 proxies</button>
+          <div class="hint" id="provHint">Gonzo · 1 IP held for 30 min per line.</div>
+        </div>
+      </div>
+
+      <div class="card" id="outCard">
+        <h3><span class="batchhead"><span>Your proxies</span><span class="tag" id="bInfo">Gonzo · DE · sticky 30 min · 10</span></span>
+          <span style="display:flex;gap:6px"><button class="btn ghost sm" id="dl">Download .txt</button><button class="btn sm" id="cpAll">Copy all</button></span></h3>
+        <div class="list" id="out"></div>
+        <div class="empty hide" id="outEmpty"><b>Nothing generated yet</b>Pick a provider and country, then Generate.</div>
+        <div class="err hide" id="outErr"><b>Ziny didn't answer</b> — nothing was generated and nothing was counted. Try again in a minute, or pick Gonzo or DataImpulse.</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h3>Your recent batches <span class="muted" style="font-weight:400;font-size:12px">a proxy counts as used once you copy it</span></h3>
+      <table><thead><tr><th>When</th><th>Provider</th><th>Country</th><th>Type</th><th class="num">Generated</th><th class="num">Copied</th><th></th></tr></thead>
+      <tbody id="myBatches"></tbody></table>
+    </div>
+  </section>
+
+  <!-- ACTIVITY (admin) -->
+  <section id="tAct" class="hide">
+    <div class="stats" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat"><span>Generated</span><b id="aGen">—</b></div>
+      <div class="stat"><span>Copied</span><b id="aCopy">—</b></div>
+      <div class="stat"><span>Copy rate</span><b id="aRate">—</b></div>
+      <div class="stat"><span>Batches</span><b id="aBat">—</b></div>
+    </div>
+    <div class="card" style="margin-bottom:18px">
+      <div class="filters">
+        <select id="fRange"><option value="1">Today</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option><option value="999">All time</option></select>
+        <select id="fUser"><option value="">All users</option><option>Admin</option><option>PUH</option><option>VA</option></select>
+        <select id="fProv"><option value="">All providers</option><option value="Gonzo">Gonzo</option><option value="Ziny">Ziny</option><option value="DataImpulse">DataImpulse</option></select>
+        <select id="fCountry"><option value="">All countries</option></select>
+        <select id="fType"><option value="">Sticky + rotating</option><option value="sticky">Sticky</option><option value="rotating">Rotating</option></select>
+        <button class="btn ghost sm" id="fReset">Reset</button>
+        <span style="flex:1"></span><button class="btn ghost sm" id="csv">Export CSV</button>
+      </div>
+      <div class="split" style="padding:16px;margin:0">
+        <div><div class="muted" style="font-size:12px;margin-bottom:8px">By user</div>
+          <table><thead><tr><th>User</th><th class="num">Generated</th><th class="num">Copied</th><th>Copy rate</th></tr></thead><tbody id="byUser"></tbody></table></div>
+        <div><div class="muted" style="font-size:12px;margin-bottom:8px">By provider</div>
+          <table><thead><tr><th>Provider</th><th class="num">Generated</th><th class="num">Copied</th><th>Share</th></tr></thead><tbody id="byProv"></tbody></table></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Every batch <span class="muted" style="font-weight:400;font-size:12px" id="logCount"></span></h3>
+      <div style="overflow:auto"><table><thead><tr><th>When</th><th>User</th><th>Provider</th><th>Country</th><th>Type</th><th class="num">Generated</th><th class="num">Copied</th><th>Last copied</th></tr></thead><tbody id="log"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- USERS (admin) -->
+  <section id="tUsers" class="hide">
+    <div class="card">
+      <h3>Logins <span class="muted" style="font-weight:400;font-size:12px">3 logins</span></h3>
+      <table><thead><tr><th>Name</th><th>Login</th><th>Role</th><th>Status</th><th>Last sign-in</th><th class="num">Daily limit</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>Admin</td><td><code>admin</code></td><td><span class="tag">admin</span></td><td><span class="tag ok">active</span></td><td>today 09:12</td><td class="num">no limit</td><td><button class="btn ghost sm">New password</button></td></tr>
+        <tr><td>PUH</td><td><code>puh</code></td><td><span class="tag">team</span></td><td><span class="tag ok">active</span></td><td>today 08:40</td><td class="num"><input class="in" style="width:80px;text-align:right;padding:4px 8px" value="500"></td><td><button class="btn ghost sm">New password</button> <button class="btn ghost sm">Disable</button></td></tr>
+        <tr><td>VA</td><td><code>va</code></td><td><span class="tag">team</span></td><td><span class="tag ok">active</span></td><td>yesterday 17:03</td><td class="num"><input class="in" style="width:80px;text-align:right;padding:4px 8px" value="500"></td><td><button class="btn ghost sm">New password</button> <button class="btn ghost sm">Disable</button></td></tr>
+      </tbody></table>
+      <div class="body muted" style="font-size:12px;border-top:1px solid var(--line)">Team logins see only Generate and their own batches. Disabling a login signs it out at once.</div>
+    </div>
+  </section>
+
+  <!-- PROVIDERS (admin) -->
+  <section id="tProv" class="hide">
+    <div class="card">
+      <h3>Providers <span class="muted" style="font-weight:400;font-size:12px">logins live on the server, never in this page</span></h3>
+      <table><thead><tr><th>Provider</th><th>Status</th><th>Gateway</th><th>Sticky</th><th class="num">Generated (7 d)</th><th>Shown to team</th></tr></thead>
+      <tbody>
+        <tr><td><b>Gonzo</b></td><td><span class="dot"></span> working · checked 2 min ago</td><td><code>connect.gonzoproxy.app:10000</code></td><td>up to 120 min</td><td class="num">412</td><td><label><input type="checkbox" checked> on</label></td></tr>
+        <tr><td><b>Ziny</b></td><td><span class="dot"></span> working · key refreshed 14 min ago</td><td><code>proxy.ziny.io:1000</code></td><td>up to 120 min</td><td class="num">236</td><td><label><input type="checkbox" checked> on</label></td></tr>
+        <tr><td><b>DataImpulse</b></td><td><span class="dot"></span> working · 7.4 GB left</td><td><code>gw.dataimpulse.com:823</code></td><td>port per IP</td><td class="num">188</td><td><label><input type="checkbox" checked> on</label></td></tr>
+      </tbody></table>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const C=[["US","United States"],["GB","United Kingdom"],["DE","Germany"],["FR","France"],["NL","Netherlands"],["BE","Belgium"],["AT","Austria"],["CH","Switzerland"],["IE","Ireland"],["IT","Italy"],["ES","Spain"],["PT","Portugal"],["PL","Poland"],["SE","Sweden"],["NO","Norway"],["DK","Denmark"],["FI","Finland"],["CA","Canada"],["AU","Australia"],["NZ","New Zealand"],["IL","Israel"],["IN","India"],["AE","United Arab Emirates"],["BR","Brazil"],["MX","Mexico"],["JP","Japan"],["SG","Singapore"],["ZA","South Africa"]];
+const PN={gonzo:"Gonzo",ziny:"Ziny",di:"DataImpulse"};
+const st={role:"admin",gen:"normal",prov:"gonzo",cc:"DE",ses:"sticky",life:30,qty:10,fmt:"hpup",lines:[],copied:new Set()};
+$("#country").innerHTML=C.map(([c,n])=>`<option value="${c}"${c==="DE"?" selected":""}>${n} · ${c}</option>`).join("");
+$("#fCountry").innerHTML='<option value="">All countries</option>'+C.slice(0,20).map(([c,n])=>`<option value="${c}">${n}</option>`).join("");
+
+const rnd=n=>[...Array(n)].map(()=>"abcdefghjkmnpqrstuvwxyz23456789"[Math.random()*31|0]).join("");
+function one(){
+  const s=rnd(8),cc=st.cc.toLowerCase(),sticky=st.ses==="sticky";
+  let h,p,u,pw="demo-pass";
+  if(st.prov==="gonzo"){h="connect.gonzoproxy.app";p=10000;u=`demo-user_c_${cc}`+(sticky?`_s_${s}_ttl_${st.life}`:"")}
+  else if(st.prov==="ziny"){h="proxy.ziny.io";p=1000;u="demo-user";pw=`demo-key_country-${st.cc}`+(sticky?`_session-${s}_lifetime-${st.life}`:"")}
+  else{h="gw.dataimpulse.com";p=sticky?10000+(Math.random()*500|0):823;u=`demo-user__cr.${cc}`}
+  if(st.fmt==="hpup")return`${h}:${p}:${u}:${pw}`;
+  if(st.fmt==="url")return`http://${u}:${pw}@${h}:${p}`;
+  if(st.fmt==="upht")return`${u}:${pw}@${h}:${p}`;
+  return`socks5://${u}:${pw}@${h}:${p}`;
+}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),1500)}
+function copyText(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()})}
+function renderOut(){
+  const err=st.gen==="error",emp=st.gen==="empty"||!st.lines.length;
+  $("#outErr").classList.toggle("hide",!err);
+  $("#outEmpty").classList.toggle("hide",err||!emp);
+  $("#out").classList.toggle("hide",err||emp);
+  $("#cpAll").disabled=$("#dl").disabled=err||emp;
+  $("#bInfo").textContent=`${PN[st.prov]} · ${st.cc} · ${st.ses==="sticky"?"sticky "+st.life+" min":"rotating"} · ${st.lines.length}`;
+  $("#out").innerHTML=st.lines.map((l,i)=>`<div class="line"><span class="n">${i+1}</span><code title="${l}">${l}</code><button class="cp${st.copied.has(i)?" done":""}" data-i="${i}">${st.copied.has(i)?"Copied":"Copy"}</button></div>`).join("");
+}
+function counters(){$("#sCopy").textContent=31+st.copied.size}
+function generate(){
+  if(st.gen==="error"){renderOut();return}
+  if(st.gen==="empty"){st.gen="normal";$("#mGen").value="normal"}
+  st.lines=[...Array(st.qty)].map(one);st.copied=new Set();
+  $("#sGen").textContent=40+st.qty;renderOut();counters();toast(`${st.qty} proxies generated`);
+}
+$("#out").addEventListener("click",e=>{const b=e.target.closest(".cp");if(!b)return;const i=+b.dataset.i;copyText(st.lines[i]);st.copied.add(i);renderOut();counters();toast("Copied — counted as used")});
+$("#cpAll").onclick=()=>{copyText(st.lines.join("\n"));st.lines.forEach((_,i)=>st.copied.add(i));renderOut();counters();toast(`${st.lines.length} copied — counted as used`)};
+$("#dl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([st.lines.join("\n")],{type:"text/plain"}));a.download=`proxies-${st.prov}-${st.cc}.txt`;a.click();st.lines.forEach((_,i)=>st.copied.add(i));renderOut();counters();toast("Downloaded — counted as used")};
+function segs(id,key,cb){$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$$(id+" button").forEach(x=>x.classList.toggle("on",x===b));st[key]=b.dataset.v;cb&&cb()})}
+function hint(){
+  $("#lifeBox").style.visibility=st.ses==="sticky"?"visible":"hidden";
+  $("#go").textContent=`Generate ${st.qty} prox${st.qty===1?"y":"ies"}`;
+  $("#provHint").textContent=`${PN[st.prov]} · `+(st.ses==="sticky"?`1 IP held for ${st.life} min per line.`:"a new IP on every request.");
+}
+segs("#prov","prov",hint);segs("#ses","ses",hint);
+$("#country").onchange=e=>{st.cc=e.target.value};
+$("#life").onchange=e=>{st.life=parseInt(e.target.value);hint()};
+$("#qty").oninput=e=>{st.qty=Math.max(1,Math.min(500,+e.target.value||1));hint()};
+$("#fmt").onchange=e=>{st.fmt=e.target.value};
+$("#go").onclick=generate;
+
+// sample history
+const U=["Admin","PUH","VA"],P=["Gonzo","Ziny","DataImpulse"],CC=["US","GB","DE","FR","NL","SE","AU","CA","DK","IE"];
+let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const log=[];const now=Date.UTC(2026,10,29,10,0);
+for(let i=0;i<64;i++){const g=[5,10,10,20,25,50,100][r()*7|0];const cp=r()<.15?0:Math.round(g*(.55+r()*.45));
+  log.push({t:now-Math.floor(r()*30*86400e3),u:U[r()<.2?0:r()<.55?1:2],p:P[r()*3|0],c:CC[r()*10|0],k:r()<.7?"sticky":"rotating",g,cp,lc:cp?Math.floor(r()*50)+1:0})}
+log.sort((a,b)=>b.t-a.t);
+const fmtT=t=>{const d=new Date(t),diff=(now-t)/864e5;const hm=d.toISOString().slice(11,16);return diff<1?"today "+hm:diff<2?"yesterday "+hm:d.toISOString().slice(5,10).replace("-","/")+" "+hm};
+const n=x=>x.toLocaleString("en-US");
+function renderMine(){
+  const me=st.role==="admin"?"Admin":st.role==="puh"?"PUH":"VA";
+  $("#myBatches").innerHTML=log.filter(x=>x.u===me).slice(0,6).map(x=>`<tr><td>${fmtT(x.t)}</td><td>${x.p}</td><td>${x.c}</td><td>${x.k}</td><td class="num">${x.g}</td><td class="num">${x.cp}</td><td><span class="tag ${x.cp?"ok":"no"}">${x.cp?"used":"never copied"}</span></td></tr>`).join("")||`<tr><td colspan="7" class="muted">No batches yet.</td></tr>`;
+}
+function renderAct(){
+  const days=+$("#fRange").value,fu=$("#fUser").value,fp=$("#fProv").value,fc=$("#fCountry").value,ft=$("#fType").value;
+  const rows=log.filter(x=>(now-x.t)<days*864e5&&(!fu||x.u===fu)&&(!fp||x.p===fp)&&(!fc||x.c===fc)&&(!ft||x.k===ft));
+  const G=rows.reduce((a,x)=>a+x.g,0),CP=rows.reduce((a,x)=>a+x.cp,0);
+  $("#aGen").textContent=n(G);$("#aCopy").textContent=n(CP);$("#aRate").textContent=G?Math.round(CP/G*100)+"%":"—";$("#aBat").textContent=rows.length;
+  const grp=(k,keys)=>keys.map(v=>{const s=rows.filter(x=>x[k]===v);return{v,g:s.reduce((a,x)=>a+x.g,0),c:s.reduce((a,x)=>a+x.cp,0)}});
+  $("#byUser").innerHTML=grp("u",U).map(o=>`<tr><td>${o.v}</td><td class="num">${n(o.g)}</td><td class="num">${n(o.c)}</td><td><div style="display:flex;gap:8px;align-items:center"><div class="bar" style="flex:1"><i style="width:${o.g?o.c/o.g*100:0}%"></i></div><span class="muted" style="width:34px;text-align:right">${o.g?Math.round(o.c/o.g*100)+"%":"—"}</span></div></td></tr>`).join("");
+  $("#byProv").innerHTML=grp("p",P).map(o=>`<tr><td>${o.v}</td><td class="num">${n(o.g)}</td><td class="num">${n(o.c)}</td><td><div style="display:flex;gap:8px;align-items:center"><div class="bar" style="flex:1"><i style="width:${G?o.g/G*100:0}%"></i></div><span class="muted" style="width:34px;text-align:right">${G?Math.round(o.g/G*100)+"%":"—"}</span></div></td></tr>`).join("");
+  $("#logCount").textContent=rows.length+" batches";
+  $("#log").innerHTML=rows.map(x=>`<tr><td>${fmtT(x.t)}</td><td>${x.u}</td><td>${x.p}</td><td>${x.c}</td><td>${x.k}</td><td class="num">${x.g}</td><td class="num">${x.cp}</td><td>${x.cp?`<span class="tag ok">${x.lc} min after</span>`:`<span class="tag no">never copied</span>`}</td></tr>`).join("")||`<tr><td colspan="8"><div class="empty"><b>No batches match</b>Change or reset the filters.</div></td></tr>`;
+}
+["#fRange","#fUser","#fProv","#fCountry","#fType"].forEach(s=>$(s).onchange=renderAct);
+$("#fReset").onclick=()=>{$("#fRange").value="7";["#fUser","#fProv","#fCountry","#fType"].forEach(s=>$(s).value="");renderAct()};
+$("#csv").onclick=()=>toast("CSV of the filtered batches downloads here");
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$$("#tabs button").forEach(x=>x.classList.toggle("on",x===b));
+  ["gen","act","users","prov"].forEach(t=>$("#t"+t[0].toUpperCase()+t.slice(1)).classList.toggle("hide",t!==b.dataset.t));if(b.dataset.t==="act")renderAct()});
+
+function applyMock(){
+  st.role=$("#mRole").value;st.gen=$("#mGen").value;
+  const s=$("#mState").value;
+  $("#vLogin").classList.toggle("hide",s==="app");$("#vApp").classList.toggle("hide",s!=="app");
+  $("#loginErr").classList.toggle("hide",s!=="loginerr");
+  const nm={admin:"Admin",puh:"PUH",va:"VA"}[st.role];
+  $("#whoRole").textContent=st.role==="admin"?"admin":"team";$("#whoName").textContent=nm;
+  $$(".admin-only").forEach(e=>e.classList.toggle("hide",st.role!=="admin"));
+  if(st.role!=="admin"){$$("#tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t==="gen"));["Act","Users","Prov"].forEach(t=>$("#t"+t).classList.add("hide"));$("#tGen").classList.remove("hide")}
+  if(st.gen==="empty")st.lines=[];
+  else if(st.gen==="normal"&&!st.lines.length){st.lines=[...Array(10)].map(one)}
+  renderOut();renderMine();
+}
+["#mRole","#mState","#mGen"].forEach(s=>$(s).onchange=applyMock);
+$("#doLogin").onclick=()=>{$("#mState").value="app";applyMock()};
+$("#signOut").onclick=()=>{$("#mState").value="login";applyMock()};
+$("#mTheme").onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme==="dark"?"":"dark"};
+if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark";
+hint();applyMock();
+})();
+</script>
+</body>
+</html>
