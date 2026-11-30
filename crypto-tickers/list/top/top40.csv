@@ -1,0 +1,74 @@
+#,Ticker,Token,Tier,Google searches Oct 2026,Keyword,3-mo change (Oct vs Jul),Google Trends Nov vs Oct,Name check,Found in,Trending now on
+1,BIRB,Moonbirds Token,Top pick,22200,moonbirds,56,Rising,'Moonbird' is also a breathing-coach device and a famous bird (B95); copycat Moonbirds tokens exist,FOMO; Lists,CoinGecko meme volume
+2,FARTCOIN,Fartcoin,Top pick,8100,fartcoin,-33,Steady -5%,Only tiny copycat tokens reuse the name,FOMO; Lists,CoinGecko meme volume; DexScreener metas
+3,MOG,Mog Coin,Top pick,5400,mog coin,-18,Rising 172%,"'Mog' alone is internet slang and Judith Kerr's Mog cat books, but 'mog coin' returns almost only this coin",CoinMarketCap deep pass,CoinGecko meme volume; DexScreener metas
+4,APE,ApeCoin,Top pick,4400,apecoin,-33,Rising,Only the bare ticker 'APE' was once AMC's stock units; 'apecoin' means only this token,FOMO; Lists,CMC new
+5,NIL,Nillion Token,Top pick,2900,nillion,0,Rising 325%,nothing else uses this name,Lists,
+6,XPIN,XPIN Token,Top pick,2400,xpin,50,Rising 160%,Only unofficial same-name XPIN copies on Solana,Lists,
+7,DOS,DAPPOS Token,Top pick,1600,dappos,55,Too little data,DOS Network shares the ticker; DOS also means MS-DOS / denial-of-service; an older 'Dappos' point-of-sale used the name,Lists,
+8,5PT,Five Pillars Token,Top pick,1300,five pillars token,-19,Too little data,"'Five Pillars' alone means the Five Pillars of Islam, but 'five pillars token' returns this token",CoinMarketCap deep pass,
+9,SHOPINX,ShopinX Token,Top pick,1300,shopinx token,400,Too little data,"Near-identical older names exist (Splyt's SHOPX, a dead 2018 Shopin token), but 'ShopinX' itself is only this project",CoinGecko deep pass,
+10,BONK,Bonk Token,Top pick,22200,bonk coin,-45,Steady -5%,"'Bonk' is also a 1989 video-game series and a meme/slang word, but 'bonk coin' means this coin",Bigger memecoin (> $100M),CoinGecko meme volume; DexScreener metas
+11,FLOKI,FLOKI Token,Top pick,14800,floki coin,0,Rising 191%,Floki is also the Vikings TV character and Elon Musk's dog; copycat Floki tokens show up,Bigger memecoin (> $100M),CoinGecko meme volume; DexScreener metas
+12,SPX,SPX6900 Token,Top pick,12100,spx6900,22,Rising 115%,A play on SPX (the S&P 500 ticker); 'spx 6900' with a space also matches S&P 500 commentary,Bigger memecoin (> $100M),CoinGecko meme volume; DexScreener metas; GeckoTerminal trending
+13,RDD,ReddCoin,Good,880,reddcoin,49,Rising,Close to Reddit's old 'Reddit Coins' and a 2023 'Reddit Coin' meme token,CoinMarketCap deep pass,
+14,BET,Betfin Token,Good,880,betfin token,0,Too little data,nothing else uses this name,CoinMarketCap deep pass,
+15,ORBIO,Orbio.so Token,Good,720,orbio crypto,3500,Too little data,"Two non-crypto startups use the name (Orbio Earth, Orbio AI hiring); no other Orbio coin",FOMO; Lists,DexScreener metas
+16,SOQ,Soqucoin,Good,720,soqucoin,3500,Too little data,nothing else uses this name,CoinMarketCap deep pass,CMC new
+17,DIGI,Digicoin,Good,590,digicoin,23,Too little data,Older Digitalcoin (2013) and tiny 'DigiCoin' tokens have near-identical names,CoinMarketCap deep pass,
+18,ZIG,ZigCoin,Good,480,zigcoin,85,Too little data,"Only trivial namesakes (a small Base token, a CLI tool)",Lists,
+19,TOYS,Toycoin,Good,480,toycoin,23,Too little data,Only tiny Solana Toycoin tokens; 'toy coin' also means play money,Axiom; GMGN,
+20,WMTX,World Mobile Token,Good,480,world mobile token,0,Too little data,nothing else uses this name,FOMO,
+21,US,Talus Token,Good,480,talus token,50,Too little data,'Talus' alone means the ankle bone or a rock slope; the ticker 'US' is a generic word,CoinMarketCap deep pass,
+22,PROPS,Propbase Token,Good,480,propbase coin,129,Too little data,The ticker PROPS also belongs to YouNow's older Props Token; nothing else is called Propbase,CoinMarketCap deep pass,
+23,MORI,MORI COIN,Good,480,mori coin,-45,Rising,MEMENTO•MORI and Mori Finance also use the ticker MORI; 'Mori' alone is a common Japanese name,CoinMarketCap deep pass,CoinGecko meme volume
+24,FOG,FOGNET Token,Good,480,fognet token,4700,Too little data,FogNet is also a small Swiss network operator and an old IOTA project; FogSwap shares the ticker,CoinMarketCap deep pass,
+25,KGEN,KGeN Token,Good,390,kgen token,0,Too little data,"KGEN is also the stock ticker of Thailand's King Gen PCL, but crypto pages dominate searches",CoinMarketCap deep pass,
+26,ELIZAOS,elizaOS Token,Good,390,elizaos token,179,Too little data,Named after the 1966 ELIZA chatbot; separate 'Eliza' memecoins appeared in Nov 2024,CoinMarketCap deep pass,
+27,BNKR,BankrCoin,Good,320,bankrcoin,23,Too little data,A near-identical old BankerCoin and a 'Bankr' fintech exist; 'bankrcoin' points to BNKR,FOMO,DexScreener metas
+28,FELY,Felysyum Token,Good,320,felysyum coin,129,Too little data -94%,Nothing else is called Felysyum; a Solana cat memecoin 'Fely' uses the same ticker,CoinMarketCap deep pass,
+29,XNY,XnY Token,Good,320,xny token,191,Too little data,XNY was also the ticker of a 2018 ICO token (no market now) and of a NYSE stock renamed in 2018,CoinMarketCap deep pass,
+30,FAPCOIN,Fapcoin,Good,320,fapcoin,23,Too little data,"An older FAPcoin (2017, last traded 2019) and tiny Solana copycats share the name",CoinGecko deep pass,CoinGecko meme volume
+31,ZEREBRO,zerebro Token,Watch,2400,zerebro,200,Falling -28%,A separate 'Zerebro Coin' (ZCOIN) has a near-identical name,FOMO; Lists,CoinGecko meme volume
+32,BASECAT,Basecat Token,Watch,1600,basecat,new,"Spike, faded",Several other 'Basecat' tokens exist on Base and Solana,FOMO; GMGN; Lists,CoinGecko meme volume; DexScreener metas
+33,WIF,dogwifhat Token,Watch,4400,dogwifhat,-19,"Spike, faded",Named after the 2019 dogwifhat meme photo; a much smaller Ethereum 'dogwifhat' token exists,Bigger memecoin (> $100M),CoinGecko meme volume; DexScreener metas
+
+Left out,,,,,,,,Reason
+,DEGE,DegeCoin,,,,,,"Keyword Planner merges ""degecoin"" with ""dogecoin"" — the number is not this coin"
+,CYBERLEEK,CyberLeek Token,,,,,,"The name belongs to the GTA VI leak group: ""cyberleek"" gets 550k searches a month, the token about 4k; dozens of copycat tokens"
+,IN,INFINIT Token,,,,,,"Google counts ""infinit token"" together with ""infinite token"" and ""infinity token"" — there is no separate number for this coin"
+,CRWNY,Crowny Token,,,,,,"Google counts ""crowny token"" together with ""crown token"" — there is no separate number for this coin"
+,ZCHF,Frankencoin,,,,,,Swiss-franc stablecoin (Frankencoin)
+,OG,OG Fan Token,,,,,,fan token of the OG esports organisation (company)
+,LADYS,Milady Meme Coin,,,,,,"Named after the Milady NFTs, whose creators' own coin is Milady Cult Coin (CULT, ~$600M at launch)"
+,DRX,DRX Token,,,,,,DRX is a famous South Korean esports team (2022 LoL world champions) and an X-ray product line
+,ARDX,ArdCoin,,,,,,"loyalty token of Ard Financial Group, a listed Mongolian financial company (company token)"
+,DAGS,Dagcoin,,,,,,'DAG coin' is the usual name for Constellation's well-known DAG token
+,DOGGO,DOGGO Token,,,,,,'Doggo' is everyday slang for a dog; several unrelated DOGGO tokens
+,AGT,Alaya Governance Token,,,,,,governance token of a business
+,KUB,KUB Coin,,,,,,native coin of the Bitkub exchange chain (business)
+,RAD,Radworks Token,,,,,,developer-tools project token (business)
+,CZR,CZR Token,,,,,,CZR is Caesars Entertainment's Nasdaq ticker; CanonChain and CZRed tokens also go by CZR
+,ECTE,EurocoinToken,,,,,,generic name (euro coin)
+,AKE,AKEDO Token,,,,,,"Moose Toys sells a toy line with the exact same name, AKEDO (sold at Target and Walmart)"
+,XAI,Xai Token,,,,,,Elon Musk's AI company xAI (maker of Grok) dominates the name
+,EDEL,Edel Token,,,,,,"'Edel' is a common German word ('noble') and Edel SE, a listed Hamburg media group; the token is Edel Finance"
+,QTC,Qubitcoin,,,,,,An older Qubitcoin (2014) owns the CoinMarketCap 'QubitCoin' page; Qbitcoin and qBitcoin also come up
+,NEEGY,NEEGY Token,,,,,,'Neegy' is a viral July 2026 TikTok meme word; other $NEEGY tokens exist
+,HACHI,Hachiko Token,,,,,,Hachikō is the world-famous dog (film 'Hachi: A Dog's Tale'); several other Hachiko tokens use the name
+,PEPE,Pepe Token,,,,,,"Two other exchange-listed coins have near-identical names — PepeCoin (2016) and Pepecoin (PEP, 2024) — and 'Pepe' is Pepe the Frog"
+,COGE,Cogecoin,,,,,,"Google counts ""cogecoin"" together with ""dogecoin"" (450,000) — not this coin"
+,SHIC,ShibaCoin,,,,,,"Google counts ""shibacoin"" together with ""shiba coin"" (Shiba Inu) — not this coin"
+,FLOKIS,Flokis Token,,,,,,"Google counts ""flokis coin"" together with ""floki coin"" — not this coin"
+,DSC,DSC Token,,,,,,"this coin is dead ($0 market cap, $272 traded in 24h) — the 5,400 searches for ""dsc token"" are not about it"
+,FTT,FTX Token,,,,,,token of the collapsed FTX exchange (company)
+,WOJAK,Wojak Coin,,,,,,"8 different tokens on CoinGecko are called Wojak, and Wojak is a famous meme"
+,TOKEN,Tokenization Token,,,,,,generic word (tokenization)
+,FENGSHUI,FengShui Token,,,,,,generic word (feng shui); $60 traded in 24h
+,KISHU,Kishu Inu,,,,,,two-word name
+,WKC,Wiki Cat,,,,,,two-word name
+,JASMY,JasmyCoin,,,,,,"over $100M, token of Jasmy Inc. (company)"
+,KBC,Kibho Coin,,,,,,"barely trades ($0 traded in 24h, best of CoinMarketCap and CoinGecko, 30 Nov)"
+,0XBTC,0xBitcoin,,,,,,"barely trades ($273 traded in 24h, best of CoinMarketCap and CoinGecko, 30 Nov)"
+,VTC,Vertcoin,,,,,,"barely trades ($9 traded in 24h, best of CoinMarketCap and CoinGecko, 30 Nov)"
+,SZCB,Zugacoin,,,,,,"barely trades ($944 traded in 24h, best of CoinMarketCap and CoinGecko, 30 Nov)"
