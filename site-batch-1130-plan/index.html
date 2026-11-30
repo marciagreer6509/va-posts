@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Batch 1130: build plan for 20 domains + the 4elogic fix</title>
+<style>
+:root{--ink:#16181d;--mute:#5b6270;--line:#e3e6ec;--bg:#fff;--soft:#f6f7f9;--red:#b42318;--redbg:#fef3f2;--amb:#b54708;--ambbg:#fffaeb;--ok:#067647;--okbg:#ecfdf3;--acc:#1849a9}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:1060px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px}h2{font-size:21px;margin:40px 0 10px;padding-top:8px;border-top:2px solid var(--ink)}
+h3{font-size:17px;margin:22px 0 6px}p,li{max-width:78ch}.mute{color:var(--mute)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;letter-spacing:.02em}
+.R{background:var(--redbg);color:var(--red)}.A{background:var(--ambbg);color:var(--amb)}.G{background:var(--okbg);color:var(--ok)}
+.box{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:14px 0}
+.box.red{background:var(--redbg);border-color:#fecdca}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}th,td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+td:first-child{font-weight:600;white-space:nowrap}.wrap{overflow-x:auto}
+ol li,ul li{margin:4px 0}code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:13px}
+.q li{margin:10px 0}
+</style>
+</head>
+<body><main>
+<h1>Batch 1130: how the 20 sites get built, and the fix for 4elogic</h1>
+<p class="mute">30 Nov 2026 · skill <code>ad-site-batch</code> upgraded the same day (section "1130 UPGRADE") · nothing built yet</p>
+
+<h2>1 · What got 4elogic.com flagged (checked live 30 Nov)</h2>
+<p>Google does not name the trigger. These are the defects we measured, ordered by how likely each one is to cause that rejection:</p>
+<ol>
+<li><b>Domain history = a redirect router.</b> 4elogic.com was registered 28 Mar 2026 at Sav.com and left on Sav's default "coming soon" page until 13 Nov. That page is a <b>ParkLogic JavaScript redirect</b>: it bounces each visitor to a traffic broker and checks for ad blockers and cookies. Eight months of that, then a brand-new shop, matches the "Circumventing systems" pattern.</li>
+<li><b>Cloudflare rewrote the page.</b> Email Obfuscation replaced every e-mail address with hidden text that a script decodes. Hidden text plus an injected script looks like a hacked site ("Compromised").</li>
+<li><b><code>/.htaccess</code> can be downloaded by anyone.</b> The host is not Apache, so the file is served as plain text. An exposed server file is another "compromised" signal.</li>
+<li><b><code>http://</code> answers 200 instead of redirecting to https</b>, and <code>www.</code> serves a second copy of the site.</li>
+<li><b>No street and no phone on the site.</b> The batch went out with them empty, which is a Misrepresentation / Unacceptable Business Practices risk.</li>
+</ol>
+<div class="box red"><b>The other 14 sites from batch 1117 have the same defects.</b> All 15 fail the new live check on 1–3 (rewrite, http 200, exposed .htaccess). <b>lrhigginsconsulting.com also shows a bot CHALLENGE page to AdsBot-Google and Googlebot</b>, which reads as cloaking.</div>
+<p><b>What no site can fix:</b> "Circumventing systems" is also an account-level policy. An ads account tied by payment, login or identity to an earlier suspended account gets flagged however clean the page is. We build clean sites. We do not build ways to hide links between accounts.</p>
+
+<h2>2 · The upgraded skill: 9 new hard rules</h2>
+<ol>
+<li><b>Pre-build domain check</b> (<code>domain_check.py pre</code>) on every domain: parking/redirects, Safe Browsing, the old business from Wayback, registrar and age. Any RED gets fixed first.</li>
+<li><b>Off the parking the same day.</b> Nameservers go to Cloudflare and a plain holding page goes up (no script). <b>Our own rule, not a Google number:</b> no ad until the real site has been crawled after the switch <b>and</b> 14 days have passed.</li>
+<li><b>The old business decides the new niche.</b> If the old site was a restricted or licensed trade (repair, inspection, real estate, construction…), the new niche sits far from it and the old trade's words are banned on that site. We never reuse the old name, phone or address.</li>
+<li><b>Bots see exactly what people see.</b> No JavaScript redirects or <code>location</code> writes (the form's thank-you URL is fixed at build time), no timers that swap content, no popups, no UA or geo logic, and the honeypot field uses <code>display:none</code>. Every e-mail address is wrapped in <code>&lt;!--email_off--&gt;</code> so Cloudflare cannot rewrite it.</li>
+<li><b>No <code>.htaccess</code> in the ZIP.</b> The ZIP holds site files only.</li>
+<li><b>Zone settings sheet on every card:</b> Always Use HTTPS ON · www → apex as one 301 · Email Obfuscation OFF · Rocket Loader OFF · Bot Fight Mode OFF · no "Under attack" mode · no challenge rule that can hit AdsBot.</li>
+<li><b>Live check after upload</b> (<code>domain_check.py live</code>): a browser, AdsBot-Google, AdsBot-Mobile and Googlebot must all get the same status and the same HTML. It also checks for challenge pages, page rewrites, one 301 from http, exposed files, a 404 on a random URL, and Safe Browsing. <b>RED = no ads.</b></li>
+<li><b>ADS-READY only with a real business.</b> That means legal name, street, city and phone for that site, from a business that really takes and fulfils the orders. Without them the card says NOT ADS-READY and lists what is missing.</li>
+<li>The account-level line above goes on the delivery page, stated once.</li>
+</ol>
+
+<h2>3 · The 20 domains today (recon 30 Nov)</h2>
+<p><b>12 of the 20 are on the same Sav/ParkLogic redirect parking that 4elogic.com had.</b> sosgreen.net and vanderland.net have no nameservers. auto-gear.net returns Cloudflare error 525 (SSL to the origin is broken). Safe Browsing is clean or has no data for all of them.</p>
+<div class="wrap"><table>
+<tr><th>Domain</th><th>Today</th><th>Old site (Wayback)</th><th>Proposed niche (shop + useful tool)</th><th>Risk</th></tr>
+<tr><td>sialca.net</td><td>Cloudflare, empty 200</td><td>2003–2025, ~260 captures</td><td>Ceramic tableware shop · place-setting planner</td><td><span class="pill G">OK</span></td></tr>
+<tr><td>vennwork.net</td><td>Sav parking redirect</td><td>2001–02 only (old hosting page)</td><td>Magnetic planning boards / whiteboards · board-size planner for the wall</td><td><span class="pill A">PARKED</span></td></tr>
+<tr><td>findlocatedmaps.us</td><td>Sav parking redirect</td><td>none</td><td>Framed vintage-style county map prints · frame &amp; mat size calculator. "Locate/track/find a person/phone" words banned (people-finder vertical)</td><td><span class="pill A">PARKED</span></td></tr>
+<tr><td>retainappiestore.us</td><td>Sav parking redirect</td><td>none</td><td>Archival keepsake &amp; photo boxes · box-size from item count. "App/App Store" never used</td><td><span class="pill A">NAME</span></td></tr>
+<tr><td>newsolutions.us</td><td>Sav parking redirect</td><td>2003–2025</td><td>Drawer &amp; closet organisers · drawer-divider planner from drawer size</td><td><span class="pill A">PARKED</span></td></tr>
+<tr><td>vip-gb.org</td><td>Cloudflare, empty 200</td><td>2011–2024</td><td>UK gift boxes &amp; ribbon packaging (no food/alcohol) · box size from item size. No "VIP service/ticket/visa" words</td><td><span class="pill G">OK</span></td></tr>
+<tr><td>geekforce.us</td><td>Sav parking redirect</td><td><b>Computer repair, SC (2004–2018)</b></td><td>Tabletop-game accessories (dice trays, card sleeves) · sleeve-count calculator. Computer/repair/tech words banned</td><td><span class="pill R">HISTORY</span></td></tr>
+<tr><td>orbb.us</td><td>Sav parking redirect</td><td><b>Real estate &amp; business brokerage</b></td><td>Glass terrarium orbs · soil/drainage layer calculator. Property words banned</td><td><span class="pill R">HISTORY</span></td></tr>
+<tr><td>snapshotservices.us</td><td>Sav parking redirect</td><td><b>Property inspection, AR/OK/MO/TN</b></td><td>Photo albums &amp; instant-photo frames, brand shown as "Snapshot" · album page count from photo count</td><td><span class="pill R">HISTORY</span></td></tr>
+<tr><td>purdyhomes.net</td><td>Cloudflare, no A record</td><td>2009–2024 (homes)</td><td>House-number plaques &amp; doormats · letter height from reading distance. No real-estate/housing words</td><td><span class="pill A">HOUSING WORD</span></td></tr>
+<tr><td>doliorgas.biz</td><td>Cloudflare, no A record</td><td>none</td><td>Olive-wood kitchen utensils · utensil-set builder</td><td><span class="pill G">OK</span></td></tr>
+<tr><td>chinaentertainment.us</td><td>Sav parking redirect</td><td>2016–2025</td><td>Chinese kites &amp; shadow-puppet craft kits · kite size from wind speed. Casino/mahjong/gaming/betting words banned</td><td><span class="pill A">WORD</span></td></tr>
+<tr><td>panthercreek.us</td><td>Sav parking redirect</td><td><b>Construction &amp; remodelling, McKinney TX</b></td><td>Fly-tying materials · hook size ↔ fly pattern chart. Construction words banned</td><td><span class="pill R">HISTORY</span></td></tr>
+<tr><td>altastrat.us</td><td>Sav parking redirect</td><td>2014–2019</td><td>Layered-wood topographic wall art · art size from wall width. Never "Strat" (guitar trademark) or strategy consulting</td><td><span class="pill A">PARKED</span></td></tr>
+<tr><td>greenexpectations.us</td><td>Sav parking redirect</td><td>2021–2025</td><td>Houseplant pots &amp; propagation stations · pot size from root ball. Cannabis/CBD/hemp/grow words banned</td><td><span class="pill A">WORD</span></td></tr>
+<tr><td>simplifygroup.net</td><td>Cloudflare, no A record</td><td>2021–2025</td><td>Minimalist paper planners &amp; desk pads · planner layout picker. No consulting/finance</td><td><span class="pill G">OK</span></td></tr>
+<tr><td>sosgreen.net</td><td><b>no nameservers</b></td><td>2014–2025</td><td>Balcony seed-starting kits · sowing calendar from last-frost date. Emergency/survival words banned</td><td><span class="pill A">NO DNS</span></td></tr>
+<tr><td>vanderland.net</td><td><b>no nameservers</b></td><td>2002–2022</td><td>Dutch-style bicycle baskets &amp; panniers · basket size from rack size. Close to "Vanderlande" (logistics firm), so Bob confirms</td><td><span class="pill A">NAME</span></td></tr>
+<tr><td>auto-gear.net</td><td>Cloudflare <b>525 SSL error</b></td><td>2010–2021 (4 captures)</td><td>Car interior organisers &amp; sunshades (no parts/fitment claims) · sunshade size from windscreen size</td><td><span class="pill A">525</span></td></tr>
+<tr><td>cambridge-edu.org</td><td>Sav parking redirect</td><td>2002–2025</td><td><b>Recommend DROP.</b> "Cambridge" + "edu" reads as a university, so any site on it looks like impersonation. Built only on Bob's word</td><td><span class="pill R">DROP</span></td></tr>
+</table></div>
+<p class="mute">The niches are proposals and Bob can swap any of them. Each one is a retail shop with prices, a cart or order form and a tool, and none needs a licence or sits in Google's Local Services vertical.</p>
+
+<h2>4 · How the build runs</h2>
+<ol>
+<li><b>Step 0, today, 30 min:</b> move the 12 parked domains + 2 undelegated domains to Cloudflare (on the account Bob picks), put up the plain holding pages and fix auto-gear's SSL. This starts the 14-day clock. Run <code>domain_check.py pre</code> again: every domain must show no RED.</li>
+<li><b>Registry, no agents:</b> each site is assigned its own palette, type pair, layout archetype, <b>header archetype (all 20 different)</b>, class scheme, city, mailbox and tool. Photos are fetched centrally from Pexels and never repeat across batches.</li>
+<li><b>Build:</b> one Fable 5.2 builder per site, in 2 waves of 10 (19 if cambridge-edu is dropped), with all builders in a wave launched at once. Each wave takes about 40 min. Total about 6M tokens.</li>
+<li><b>Gates, all must pass:</b> qa_site · words · drive · rulings · redflag (+ each site's old-trade words) · trust · slop · shingles · header-shape compare · <b>new: no-script-redirect / email_off / no-.htaccess checks</b>. One review and one fix round, then ship.</li>
+<li><b>Delivery page</b> (noindex, GitHub): one card per site with screenshot, preview, ZIP + md5, mailbox, the zone-settings sheet, the domain finding, the parking-off date and ADS-READY or NOT ADS-READY.</li>
+<li><b>After the VA uploads:</b> run <code>domain_check.py live</code> on every domain. Ads start only on GREEN, after the crawl and the 14 days.</li>
+</ol>
+
+<h2>5 · What I need from Bob</h2>
+<ol class="q">
+<li><b>Business details per site:</b> legal name + street + city + phone (and which of the 20 are real, trading businesses). Without them a site is delivered NOT ADS-READY.</li>
+<li><b>Which Cloudflare account</b> the 14 domains move to, and the Sav.com login if the NS change is ours to do.</li>
+<li><b>cambridge-edu.org:</b> drop it (recommended) or build it?</li>
+<li><b>Batch 1117 (15 live sites):</b> may I rebuild the 15 ZIPs (email_off, no .htaccess, fixed thank-you URL) and send the VA the zone-settings sheet?</li>
+</ol>
+</main></body>
+</html>
