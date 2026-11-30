@@ -1,9 +1,56 @@
 ---
 name: ad-site-batch
-description: Build a batch of independent multi-page business websites for Google Ads from a bare list of domains — one site per domain, each its own brand, niche, design, copy and photographs, delivered as ZIPs on a noindex GitHub page. Invoke whenever Bob sends a list of domains and asks for websites/landers for ads, or asks to add sites to an existing batch. Encodes the 0722→1117 batches, the 21 Oct Google Ads suspensions, the 1126 Fable 5.2 DESIGN BAR (purpose + useful tool on every site) and the token/time budget that keeps a batch to one working day.
+description: Build a batch of independent multi-page business websites for Google Ads from a bare list of domains — one site per domain, each its own brand, niche, design, copy and photographs, delivered as ZIPs on a noindex GitHub page. Invoke whenever Bob sends a list of domains and asks for websites/landers for ads, or asks to add sites to an existing batch. Encodes the 0722→1117 batches, the 21 Oct Google Ads suspensions, the 1126 Fable 5.2 DESIGN BAR (purpose + useful tool on every site), the 30 Nov Compromised-site/Circumventing-systems gate (4elogic.com: registrar parking redirects, Cloudflare rewrites, exposed files, no real business), and the token/time budget that keeps a batch to one working day.
 ---
 
 # Ad-site batch — build N sites from N domains
+
+## 🛑🛑🛑 1130 UPGRADE: "COMPROMISED SITE" / "CIRCUMVENTING SYSTEMS" (4elogic.com rejected, Bob 30 Nov: "COVER ALL SUCH SHITTY TRACKS")
+
+Google never names the exact trigger. These are the facts measured on 4elogic.com and its 14 siblings (batch 1117) on 30 Nov:
+- **Domain history:** registered **28 Mar 2026 at Sav.com** and left on Sav's default "coming soon" parking until NS moved
+  13 Nov. That parking page **is not a page. It is a ParkLogic JavaScript redirect router** (`router.parklogic.com`, adblock
+  sniffing, cookies, `location.replace`). Eight months of "this domain bounces visitors through a traffic broker",
+  then a brand-new business on day 1, is the classic Circumventing pattern. **12 of Bob's 20 new domains (30 Nov) are on
+  that same parking right now** (2 more have no nameservers at all).
+- **What the live page did to bots:** Cloudflare **Email Obfuscation** rewrote every mailto into `/cdn-cgi/l/email-protection`
+  + injected `email-decode.min.js` (hidden text decoded by JS = a hack-injection look). `http://` answered **200**, not a
+  301. **`/.htaccess` was publicly downloadable** (the host is not Apache, so the file was useless and visible).
+  lrhigginsconsulting.com served a **bot CHALLENGE page to AdsBot/Googlebot** (reads as cloaking / destination not working).
+- **Identity:** 4elogic went out with **no street and no phone** (`business.json` empty). Our own rule said "from Bob",
+  but nothing stopped delivery without them.
+
+**Rules from now on (hard gates, every batch):**
+1. **`domain_check.py pre <domains>`** (this folder) runs in step 1, before niches. Any RED → fix first. It reports:
+   parking/redirect (ParkLogic, Sedo, Bodis, Afternic, Dan…), JS/HTTP redirects, Safe Browsing status, Wayback's last
+   title (= the OLD business), registrar + creation date.
+2. **Off the parking the same day.** NS → Cloudflare (Bob picks the account) and a plain static holding page (no JS, 200,
+   the brand + "opening soon" + contact). **Our cool-off rule (ours, not a Google number):** the real site must be live, AdsBot/
+   Googlebot must have crawled it (GSC URL Inspection shows a crawl date AFTER the switch) and **≥ 14 days** must pass
+   before the first ad. Write the parking-off date on the delivery card.
+3. **Old-business history decides the pivot.** If Wayback shows a restricted or licensed trade (computer repair, property
+   inspection, real estate, construction, finance, health, education), the new niche must sit far from it and the old
+   trade's words go into that site's banned list. **Never reuse the old business's name, people, phone or address.**
+   A domain that impersonates an institution (e.g. `cambridge-edu`) → recommend Bob DROPS it; build only on his word.
+4. **The page bots see = the page people see.** No JS redirects, no `location` writes anywhere (bake the FormSubmit `_next`
+   as an absolute URL at build time), honeypot `display:none` (not off-screen), no timers that swap content, no geo or UA
+   logic, no interstitials, no popups. Wrap every e-mail in `<!--email_off-->…<!--/email_off-->` so Cloudflare cannot
+   rewrite it.
+5. **Ship no `.htaccess`** (CF handles https; the hosts we see are not Apache and serve it as a file). Nothing but site files
+   in the ZIP. `_design/`, `_qa/`, notes, `.git` never.
+6. **Zone settings sheet on every delivery card** (the VA sets them, then we check): Always Use HTTPS ON · www → apex one
+   301 · Email Address Obfuscation OFF · Rocket Loader OFF · Bot Fight Mode OFF · Security level not "I'm under attack" ·
+   **no challenge/WAF rule that can hit AdsBot-Google** · no Cloudflare Apps/Zaraz injections.
+7. **`domain_check.py live <domain> --zip <site dir>`** after upload, before the first ad: browser vs AdsBot-Google vs
+   AdsBot-Mobile vs Googlebot must get the SAME status + HTML, no challenge, no rewrite, http→https one 301, no
+   exposed files, random URL = 404, Safe Browsing clean. **RED = no ads.** (Positive-controlled 30 Nov: all 15 of batch
+   1117 fail it.)
+8. **ADS-READY only with a real business:** a card says ADS-READY only when `business.json` has the legal name + street +
+   city + phone for that site **and** it is a business that actually takes and fulfils those orders. Otherwise the card
+   says NOT ADS-READY and lists exactly what is missing. Nothing invented, ever.
+9. **What a site can't fix (say it once, plainly):** Circumventing Systems is also an ACCOUNT-level policy: a new ads
+   account or site tied by payment, login, identity or device to an earlier suspended one is treated as evasion, however
+   clean the page. We build clean sites. We do not build disguises, link-hiding or account-separation tricks.
 
 ## ⭐⭐⭐ 1126 UPGRADE — Fable 5.2 design bar + PURPOSE (Bob 26 Nov: "reaching new heights … Google approvals for our clients")
 
@@ -90,7 +137,7 @@ Corollaries:
    and "computers / printers / networks / help line" as well. **Google's classifier reads the WORDS, not the "not"**:
    a site full of denials of tech support reads as a tech-support site (a restricted vertical that needs certification).
    ⇒ **Never name a restricted vertical anywhere, not even to deny it.** The honest-limits line lists only harmless
-   things (e.g. "no mobile apps, no hosting"). Run `redflag.py <site>` (copy it from this folder); it must PASS.
+   things (e.g. "no mobile apps, no hosting"). Run `redflag.py <site>` (copy it from this folder); it must PASS. Since 1130 also `domain_check.py pre` (step 1) and `live` (after upload).
    Pick no niche whose domain word itself suggests a restricted vertical (infotech → tech support, care → care services,
    a county name → government). Pivot to a business that never needs the disclaimer.
 2. **5sensesromania: Unacceptable Business Practices.** It was a shop with no prices, no cart, no address, no phone
@@ -100,7 +147,7 @@ Corollaries:
 
 ## Order of work
 
-1. **Read the domains** (30 min, no agents). `dig NS/A/MX/TXT` every one — the result goes on
+1. **Read the domains** (30 min, no agents). `python3 domain_check.py pre <all domains>` + `dig NS/A/MX/TXT` every one — the result goes on
    the delivery card verbatim. A domain with live M365/Zoho MX and an Azure/Netlify A record
    is **someone's working business**; build it, flag it, and say Bob must confirm he holds it.
 2. **Pick each niche yourself** (no agent). Rules, in order: Bob's no-LSA / no-certificate
