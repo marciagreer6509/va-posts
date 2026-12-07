@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>HyperFrames test — 3 caption styles</title>
+<style>
+body{margin:0;background:#f4f2ee;color:#1d1d1f;font:16px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:22px 16px 40px}
+h1{font-size:22px;margin:0 0 4px}
+p.sub{margin:0 0 18px;color:#555}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{background:#fff;border-radius:10px;padding:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card h2{font-size:17px;margin:2px 0 2px}
+.card p{margin:0 0 10px;color:#555;font-size:14px}
+video{width:100%;aspect-ratio:9/16;background:#000;border-radius:6px;display:block}
+.links{display:flex;gap:14px;margin-top:10px;font-size:14px}
+a{color:#0a58ca}
+h3{font-size:17px;margin:30px 0 6px}
+ul{margin:0;padding-left:20px;color:#333}
+li{margin:3px 0}
+</style></head><body><main>
+<h1>HyperFrames test — same reel, 3 caption styles</h1>
+<p class="sub">Reel s01 (bookcase door). Each word lights up exactly when it is spoken. Rendered by HyperFrames on the Beast, ~30 s per video. Shown here at 720p; the 1080p originals are on the AI Bridge.</p>
+<div class="grid">
+ <div class="card"><h2>A — Red highlight</h2><p>Red sweep behind each spoken word, bold caps, max 3 words.</p>
+  <video src="v/hf-a.mp4" controls playsinline preload="metadata"></video>
+  <div class="links"><a href="live/player.html?s=hf-a">Live HTML version</a><a href="v/hf-a.mp4" download>Download</a></div></div>
+ <div class="card"><h2>B — Pill karaoke</h2><p>Light pill, words go grey → black as they are spoken.</p>
+  <video src="v/hf-b.mp4" controls playsinline preload="metadata"></video>
+  <div class="links"><a href="live/player.html?s=hf-b">Live HTML version</a><a href="v/hf-b.mp4" download>Download</a></div></div>
+ <div class="card"><h2>C — Editorial</h2><p>Small text with one big gold serif word per line.</p>
+  <video src="v/hf-c.mp4" controls playsinline preload="metadata"></video>
+  <div class="links"><a href="live/player.html?s=hf-c">Live HTML version</a><a href="v/hf-c.mp4" download>Download</a></div></div>
+</div>
+<h3>What "Live HTML version" means</h3>
+<ul>
+<li>A HyperFrames video is just a web page. The live version is that page playing in your browser — the same file the Beast turned into the MP4.</li>
+<li>Press Play, or drag the bar to any moment.</li>
+</ul>
+<h3>HyperFrames is saved, not installed</h3>
+<ul>
+<li>Removed from the Beast on 07 Dec to save space. Everything needed to bring it back is in the kit below.</li>
+<li>Kit: the exact package (v0.10.17), the 3 caption-style pages, the generator script and step-by-step reinstall notes.</li>
+<li><a href="hyperframes-kit.zip" download>Download the kit (ZIP)</a></li>
+</ul>
+</main></body></html>
