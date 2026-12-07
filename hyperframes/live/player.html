@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>HyperFrames live player</title>
+<style>
+body{margin:0;background:#111;color:#eee;font:15px/1.4 system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:14px}
+#box{position:relative;width:min(92vw,calc((100vh - 150px)*0.5625));aspect-ratio:9/16;overflow:hidden;background:#000;border-radius:8px}
+iframe{position:absolute;left:0;top:0;width:1080px;height:1920px;border:0;transform-origin:0 0;pointer-events:none}
+#bar{display:flex;gap:10px;align-items:center;width:min(92vw,560px);margin-top:12px}
+button{background:#e5143a;color:#fff;border:0;border-radius:6px;padding:9px 16px;font-weight:700;cursor:pointer}
+input[type=range]{flex:1}
+a{color:#9cf}
+</style></head><body>
+<div id="box"><iframe id="f"></iframe></div>
+<div id="bar"><button id="pp">▶ Play</button><input id="sc" type="range" min="0" max="24.5" step="0.01" value="0"><span id="t">0.0 s</span></div>
+<p><a href="../">← back to all three</a></p>
+<script>
+var s=(new URLSearchParams(location.search).get('s')||'hf-a').replace(/[^a-z-]/g,'');
+var f=document.getElementById('f'),box=document.getElementById('box'),pp=document.getElementById('pp'),sc=document.getElementById('sc'),t=document.getElementById('t');
+f.src=s+'/index.html';
+function fit(){f.style.transform='scale('+(box.clientWidth/1080)+')'}addEventListener('resize',fit);fit();
+var v,tl;
+f.onload=function(){var w=f.contentWindow;v=w.document.getElementById('bg');tl=w.__timelines&&w.__timelines.main;
+  v.muted=false;tl.time(0);loop();};
+function loop(){if(v&&tl){tl.time(v.currentTime);sc.value=v.currentTime;t.textContent=v.currentTime.toFixed(1)+' s';
+  if(v.ended)pp.textContent='▶ Play';}requestAnimationFrame(loop)}
+pp.onclick=function(){if(!v)return;if(v.paused){if(v.ended)v.currentTime=0;v.play();pp.textContent='❚❚ Pause'}else{v.pause();pp.textContent='▶ Play'}};
+sc.oninput=function(){if(v){v.currentTime=+sc.value;tl.time(+sc.value)}};
+</script></body></html>
