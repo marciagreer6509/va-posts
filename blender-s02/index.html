@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Story 2: What if your elevator cable snaps?</title>
+<!-- blender-s02-v1 -->
+<style>
+:root{--bg:#0d0f12;--card:#161a1f;--ink:#e9edf1;--mute:#9aa4ae;--acc:#ffb020;--line:#262c33}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:28px 18px 80px}h1{font-size:28px;margin:0 0 6px}h2{font-size:20px;margin:40px 0 12px;color:var(--acc)}
+.sub{color:var(--mute);margin:0 0 22px}.vid{display:flex;justify-content:center;background:#000;border-radius:14px;overflow:hidden}
+video{width:100%;max-width:430px;aspect-ratio:9/16;display:block}.dl{text-align:center;margin:10px 0 0}.dl a{color:var(--acc)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:22px 0}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}.fact b{display:block;font-size:22px}.fact span{color:var(--mute);font-size:13px}
+ol.steps{padding-left:0;list-style:none;counter-reset:s}ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 14px 14px 54px;margin:0 0 10px;position:relative}
+ol.steps li:before{content:counter(s);position:absolute;left:14px;top:13px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#000;font-weight:800;display:flex;align-items:center;justify-content:center}
+ol.steps b{display:block;margin-bottom:2px}.mute{color:var(--mute)}table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}th{color:var(--mute);font-weight:600}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.gal img{width:100%;border-radius:6px;display:block}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;white-space:pre-wrap;font:14px/1.5 ui-monospace,Consolas,monospace}
+a{color:#7cc4ff}.files a{display:inline-block;margin:0 14px 6px 0}code{background:#1d2229;padding:1px 5px;border-radius:4px}
+@media(max-width:560px){.gal{grid-template-columns:repeat(2,1fr)}}
+</style></head><body><main>
+<h1>Story 2: What if your elevator cable snaps?</h1>
+<p class="sub">60-second vertical short, made end to end with Claude Code and Blender on the RTX 5090.</p>
+<div class="vid"><video src="elevator_what_if.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video></div>
+<p class="dl"><a href="elevator_what_if.mp4" download>Download the MP4</a> · 1080×1920 · 30 fps · 60 s · <a href="../blender-s01/">Story 1</a></p>
+
+<div class="facts">
+<div class="fact"><b>1,800</b><span>frames rendered in Blender</span></div>
+<div class="fact"><b>66 min</b><span>render time of the final cut (RTX 5090)</span></div>
+<div class="fact"><b>66 min</b><span>GPU time incl. re-renders</span></div>
+<div class="fact"><b>2.2 s</b><span>per frame, 1080×1920</span></div>
+<div class="fact"><b>29.4 M</b><span>Claude tokens for this video</span></div>
+<div class="fact"><b>$0</b><span>spent on assets or services</span></div>
+</div>
+
+<h2>How it is made, start to end</h2>
+<ol class="steps">
+<li><b>Story and facts</b>A new “what if” with a real answer: how elevators stop when the ropes fail, Otis's 1854 rope-cut demonstration, and Betty Lou Oliver's 75-floor fall in the Empire State Building (1945), still the Guinness record. 174 words, every claim checked (sources at the bottom).</li>
+<li><b>Voice</b>Gemini TTS, voice “Charon”, one clean take of 58.8 s. Whisper (small.en) gives the start and end of all 175 words; those times drive the cut, the captions and the labels.</li>
+<li><b>Shot list locked to the voice</b>15 shots, each exactly as long as its sentence (table below), fixed before any frame is rendered.</li>
+<li><b>Blender MCP add-on (new this time)</b>The official Blender Lab MCP add-on is installed in Blender 5.3.1 on the Beast and runs a live Blender session. Claude sends Python into that session over the add-on's socket, builds each shot, renders a half-size test frame in about one second and looks at it, then fixes and repeats. The same session also downloaded the materials. No restart, no reload between attempts.</li>
+<li><b>Assets (free)</b>Poly Haven: 10 scanned materials (shaft concrete, marble, dark wood, steel plate, painted metal), 14 props (electrical cabinets, fluorescent fittings, crates, barrels, a caged lamp, tool chest, fire alarm) and 5 HDRI light probes, including a real Victorian iron-and-glass market hall for 1854. The elevator car, shaft, guide rails, safety gear, ropes, governor, machine room, the 1945 skyline, the Empire State Building and the B-25 are all built in code.</li>
+<li><b>Cycles, not EEVEE</b>Story 1 used EEVEE and looked game-like. Story 2 is ray-traced in Cycles on the RTX 5090 (OptiX, adaptive sampling, OptiX denoiser), with real bounce light, soft shadows, reflections on brushed steel, dust in the light beams and motion blur.</li>
+<li><b>Full render on the 5090</b>1080×1920 at 30 fps, one shot after another as a background job; each shot becomes JPEG frames, then an MP4. The GPU is pinned to the 5090 only.</li>
+<li><b>Sound and music</b>All synthesized in code: lift hum and chime, the rope snap and twang, free-fall wind, the governor whirr and trip, metal screech and sparks, the 1854 crowd, B-25 engines, the impact. A D-minor score with a pulse, lighter for 1854, silence after the crash, D-major at the end. The music ducks under the voice.</li>
+<li><b>Captions, labels, grade</b>Word-by-word captions with the spoken word highlighted, fact labels on cue (UP TO 8 STEEL ROPES, OVERSPEED GOVERNOR, JUMP? 72 → 65 MPH, a falling floor counter), RECREATION tags. 1854 is graded sepia and 1945 black and white with film flicker and grain, so the colour returns only at the end.</li>
+</ol>
+
+<h2>Frames from the final video</h2>
+<div class="gal"><img src="still_1.jpg" alt="frame 1" loading="lazy"><img src="still_2.jpg" alt="frame 2" loading="lazy"><img src="still_3.jpg" alt="frame 3" loading="lazy"><img src="still_4.jpg" alt="frame 4" loading="lazy"><img src="still_5.jpg" alt="frame 5" loading="lazy"><img src="still_6.jpg" alt="frame 6" loading="lazy"><img src="still_7.jpg" alt="frame 7" loading="lazy"><img src="still_8.jpg" alt="frame 8" loading="lazy"></div>
+
+<h2>Shot list and render times</h2>
+<table><tr><th>Shot</th><th>Starts</th><th>What you see</th><th>Frames</th><th>Render</th></tr><tr><td>E01</td><td>0:00</td><td>Inside a modern car, 75th floor, doors close</td><td>96</td><td>156 s</td></tr><tr><td>E02</td><td>0:03.2</td><td>Car top: the ropes snap</td><td>69</td><td>234 s</td></tr><tr><td>E03</td><td>0:05.5</td><td>Inside: lights die, red emergency light</td><td>45</td><td>56 s</td></tr><tr><td>E04</td><td>0:07</td><td>Looking up the shaft: eight steel ropes</td><td>192</td><td>617 s</td></tr><tr><td>E05</td><td>0:13.4</td><td>Machine room: the overspeed governor spins up and trips</td><td>174</td><td>246 s</td></tr><tr><td>E06</td><td>0:19.2</td><td>Safety wedges bite the guide rail, sparks</td><td>117</td><td>357 s</td></tr><tr><td>E07</td><td>0:23.1</td><td>The car grinds to a stop (cutaway)</td><td>63</td><td>145 s</td></tr><tr><td>E08</td><td>0:25.2</td><td>New York 1854: Otis has his own rope cut (recreation)</td><td>192</td><td>156 s</td></tr><tr><td>E09</td><td>0:31.6</td><td>Falling car, cutaway: jumping barely helps, lie flat</td><td>123</td><td>408 s</td></tr><tr><td>E10</td><td>0:35.7</td><td>Manhattan in fog, July 1945</td><td>123</td><td>125 s</td></tr><tr><td>E11</td><td>0:39.8</td><td>A B-25 comes out of the fog into the 79th floor (recreation)</td><td>108</td><td>112 s</td></tr><tr><td>E12</td><td>0:43.4</td><td>1945 elevator car, swinging lamp</td><td>138</td><td>255 s</td></tr><tr><td>E13</td><td>0:48</td><td>Cables snap, the car falls 75 floors</td><td>144</td><td>572 s</td></tr><tr><td>E14</td><td>0:52.8</td><td>The pit: coiled cable and air cushion the impact</td><td>105</td><td>295 s</td></tr><tr><td>E15</td><td>0:56.3</td><td>Bookend: a modern car arrives safely, doors open</td><td>111</td><td>202 s</td></tr></table>
+
+<h2>Tokens for one video</h2>
+<p>Counted from Claude Code's own log of every reply from Bob's request (05:52 UTC, 13 Dec) to publishing: <b>134</b> replies.
+Output (text Claude wrote: code, script, page) <b>136,339</b> tokens. New input written to cache <b>459,771</b>. Input re-read from cache <b>28,754,751</b>. Total <b>29,351,145</b>.
+Most of the total is the conversation being re-read from cache on every step; that part is billed at a tenth of the normal input price.
+This includes setting up the MCP add-on and writing the new Cycles toolkit (<code>lib2.py</code>), which the next story reuses.</p>
+
+<h2>Script (voice-over)</h2>
+<pre>You&#x27;re on the seventy-fifth floor. The doors close. Then... snap. The cable is gone. What happens next?
+
+First, it almost never happens. Your car hangs on up to eight steel ropes. Every one of them would have to fail.
+
+But say they do. Up in the machine room, a spinning governor feels the speed. Too fast, and it trips. A steel cable yanks two wedges up against the guide rails. They bite. The car grinds to a stop.
+
+It&#x27;s the trick Elisha Otis showed New York in 1854. He had his own rope cut. All safe, gentlemen.
+
+And jumping at the last second? It barely helps. Lie flat instead.
+
+Now, the nightmare that really happened. July 1945. A B-25 bomber flies into the Empire State Building in fog. Elevator operator Betty Lou Oliver, twenty, is hurt and put in a car to go down. Its cables, damaged by the crash, snap. She falls seventy-five floors. Air squeezed in the shaft and the coiled cable below cushion her. She survives. It&#x27;s still a world record.</pre>
+
+<h2>Code</h2>
+<p class="files"><a href="code/lib2.py">lib2.py</a><a href="code/shots2.py">shots2.py</a><a href="code/fetch_ph.py">fetch_ph.py</a><a href="code/render_all2.ps1">render_all2.ps1</a><a href="code/mcp.py">mcp.py</a><a href="code/s02.py">s02.py</a><a href="code/subs.py">subs.py</a><a href="code/audio.py">audio.py</a><a href="code/mix.sh">mix.sh</a><a href="code/assemble.py">assemble.py</a></p>
+
+<h2>Sources for the facts</h2>
+<ul>
+<li><a href="https://www.guinnessworldrecords.com/world-records/73541-longest-fall-survived-in-a-lift-elevator" target="_blank" rel="noopener">Longest fall survived in a lift: Betty Lou Oliver, 75 storeys (Guinness World Records)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/1945_Empire_State_Building_B-25_crash" target="_blank" rel="noopener">1945 Empire State Building B-25 crash, 28 July 1945, fog, 79th floor</a></li>
+<li><a href="https://www.otis.com/tools-resources/high-rise-safety-systems" target="_blank" rel="noopener">Overspeed governor and safeties clamping the rails (Otis)</a></li>
+<li><a href="https://www.americanheritage.com/all-safe-gentlemen-all-safe" target="_blank" rel="noopener">Otis at the Crystal Palace, New York, 1854: “All safe, gentlemen” (American Heritage)</a></li>
+<li><a href="https://wtamu.edu/~cbaird/sq/2012/12/05/if-im-on-an-elevator-that-breaks-loose-and-plummets-down-the-shaft-can-i-avoid-harm-by-jumping-at-the-last-second/" target="_blank" rel="noopener">Jumping at the last second: about 72 → 65 mph (West Texas A&amp;M physics)</a></li>
+<li><a href="https://www.livescience.com/33445-how-survive-falling-elevator.html" target="_blank" rel="noopener">Lying flat is the best bet (Live Science)</a></li>
+</ul>
+</main></body></html>
