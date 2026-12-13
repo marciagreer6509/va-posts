@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Story 3: What if you float away from the space station?</title>
+<!-- blender-s03-v1 -->
+<style>
+:root{--bg:#0d0f12;--card:#161a1f;--ink:#e9edf1;--mute:#9aa4ae;--acc:#ffb020;--line:#262c33}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:28px 18px 80px}h1{font-size:28px;margin:0 0 6px}h2{font-size:20px;margin:40px 0 12px;color:var(--acc)}
+.sub{color:var(--mute);margin:0 0 22px}.vid{display:flex;justify-content:center;background:#000;border-radius:14px;overflow:hidden}
+video{width:100%;max-width:430px;aspect-ratio:9/16;display:block}.dl{text-align:center;margin:10px 0 0}.dl a{color:var(--acc)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:22px 0}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}.fact b{display:block;font-size:22px}.fact span{color:var(--mute);font-size:13px}
+ol.steps{padding-left:0;list-style:none;counter-reset:s}ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 14px 14px 54px;margin:0 0 10px;position:relative}
+ol.steps li:before{content:counter(s);position:absolute;left:14px;top:13px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#000;font-weight:800;display:flex;align-items:center;justify-content:center}
+ol.steps b{display:block;margin-bottom:2px}.mute{color:var(--mute)}table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}th{color:var(--mute);font-weight:600}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.gal img{width:100%;border-radius:6px;display:block}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;white-space:pre-wrap;font:14px/1.5 ui-monospace,Consolas,monospace}
+a{color:#7cc4ff}.files a{display:inline-block;margin:0 14px 6px 0}code{background:#1d2229;padding:1px 5px;border-radius:4px}
+@media(max-width:560px){.gal{grid-template-columns:repeat(2,1fr)}}
+</style></head><body><main>
+<h1>Story 3: What if you float away from the space station?</h1>
+<p class="sub">60-second vertical short, made end to end with Claude Code and Blender on the RTX 5090.</p>
+<div class="vid"><video src="spacewalk_what_if.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video></div>
+<p class="dl"><a href="spacewalk_what_if.mp4" download>Download the MP4</a> · 1080×1920 · 30 fps · 60 s · <a href="../blender-s01/">Story 1</a> · <a href="../blender-s02/">Story 2</a></p>
+
+<div class="facts">
+<div class="fact"><b>1,800</b><span>frames rendered in Blender</span></div>
+<div class="fact"><b>78 min</b><span>render time of the final cut (RTX 5090)</span></div>
+<div class="fact"><b>78 min</b><span>GPU time incl. re-renders</span></div>
+<div class="fact"><b>2.6 s</b><span>per frame, 1080×1920</span></div>
+<div class="fact"><b>44.4 M</b><span>Claude tokens for this video</span></div>
+<div class="fact"><b>$0</b><span>spent on assets or services</span></div>
+</div>
+
+<h2>How it is made, start to end</h2>
+<ol class="steps">
+<li><b>Story and facts</b>What really happens if a spacewalker comes loose: you don't fall, you drift; the two-tether rule; the SAFER jetpack (24 nitrogen thrusters, about 3 lb of gas); roughly 8 hours of suit oxygen; then Leonov's ballooning suit in 1965 and the water in Luca Parmitano's helmet in 2013. 172 words, sources at the bottom.</li>
+<li><b>Voice</b>Gemini TTS, voice “Charon”, one take, tightened 4.5 % to 59.4 s. Whisper gives every word's start and end; those times drive the cut, captions and labels.</li>
+<li><b>Real NASA models</b>The station is NASA's own high-detail ISS model (588 parts, 2.7 million polygons, textured, current solar arrays), scaled to its real 109 m. The spacesuit is NASA's EMU model, the 1965 suit is NASA's Gemini suit. Loaded once into Blender libraries so every shot appends them in under a second.</li>
+<li><b>Real Earth</b>Under the station is a real satellite photo: NASA VIIRS true colour of 26 April 2024 over Florida, the Bahamas and Cuba (7,112 × 6,224 px at 250 m, inside a 1 km regional image), with real clouds. The night side uses NASA's Black Marble city lights. The rest of the globe is an 8k map with clouds.</li>
+<li><b>Atmosphere maths</b>The thin blue line is not a glow effect: for every pixel the shader finds how close the view ray passes to Earth and applies the real exponential air density (8 km scale height), coloured by where the sun is: blue by day, orange at the terminator, dark at night. Sunlit haze thickens toward the horizon the same way.</li>
+<li><b>Built in code</b>Tether hooks with working gates, gold handrails, quilted thermal-blanket hull, cold nitrogen puffs from the SAFER jetpack corners (feathered gas volumes), Voskhod 2 with its inflatable Volga airlock, the wobbling water in the helmet, helmet lamps, the re-entry fireball.</li>
+<li><b>Blender MCP live session</b>The official Blender Lab MCP add-on keeps one Blender open on the Beast. Each shot is built there and a half-size test frame is rendered in 1–5 s, checked, fixed and re-rendered before the full render.</li>
+<li><b>Full render on the 5090</b>Cycles with OptiX, adaptive sampling and the OptiX denoiser, 1080×1920 at 30 fps, motion blur and depth of field. The scene build takes under 2 s per shot (the Earth mesh is generated with numpy); the rest is GPU time.</li>
+<li><b>Sound and music</b>Everything you hear is what the astronaut would hear inside the suit (space is silent): breathing that speeds up, the suit fan, NASA's radio “Quindar” beeps, the hook's clank, thruster hiss, oxygen alarm, a heartbeat, the 1965 film projector, the water gurgling. Ambient score, ducked under the voice, −16 LUFS.</li>
+<li><b>Captions, labels, grade</b>Word-by-word captions, fact labels (17,500 MPH, ALWAYS 2 TETHERS, SAFER · 24 NITROGEN THRUSTERS, an oxygen counter running down), RECREATION tag. 1965 is graded black and white with film grain and flicker.</li>
+</ol>
+
+<h2>Frames from the final video</h2>
+<div class="gal"><img src="still_1.jpg" alt="frame 1" loading="lazy"><img src="still_2.jpg" alt="frame 2" loading="lazy"><img src="still_3.jpg" alt="frame 3" loading="lazy"><img src="still_4.jpg" alt="frame 4" loading="lazy"><img src="still_5.jpg" alt="frame 5" loading="lazy"><img src="still_6.jpg" alt="frame 6" loading="lazy"><img src="still_7.jpg" alt="frame 7" loading="lazy"><img src="still_8.jpg" alt="frame 8" loading="lazy"></div>
+
+<h2>Shot list and render times</h2>
+<table><tr><th>Shot</th><th>Starts</th><th>What you see</th><th>Frames</th><th>Render</th></tr><tr><td>A01</td><td>0:00</td><td>A spacewalker beside the station, Florida and the Bahamas below (real satellite photo, 26 Apr 2024)</td><td>77</td><td>190 s</td></tr><tr><td>A02</td><td>0:02.6</td><td>Macro: the tether hook breaks off the handrail</td><td>39</td><td>133 s</td></tr><tr><td>A03</td><td>0:03.9</td><td>Station and astronaut both racing over Earth</td><td>150</td><td>276 s</td></tr><tr><td>A04</td><td>0:08.9</td><td>He drifts away from the station, slowly turning</td><td>121</td><td>332 s</td></tr><tr><td>A05</td><td>0:12.9</td><td>Two hooks: the second locks before the first comes off</td><td>138</td><td>435 s</td></tr><tr><td>A06</td><td>0:17.5</td><td>Tumbling: Earth and station wheel past</td><td>78</td><td>194 s</td></tr><tr><td>A07</td><td>0:20.1</td><td>SAFER jetpack: nitrogen thrusters fire</td><td>120</td><td>296 s</td></tr><tr><td>A08</td><td>0:24.1</td><td>The tumble stops, he flies back to the station</td><td>102</td><td>347 s</td></tr><tr><td>A09</td><td>0:27.5</td><td>The gas runs out</td><td>84</td><td>268 s</td></tr><tr><td>A10</td><td>0:30.3</td><td>Night side: drifting away under US city lights, helmet lamps only</td><td>118</td><td>258 s</td></tr><tr><td>A11</td><td>0:34.3</td><td>Re-entry streak over the night side</td><td>92</td><td>188 s</td></tr><tr><td>A12</td><td>0:37.3</td><td>1965: Voskhod 2, Leonov outside on his tether (recreation)</td><td>168</td><td>274 s</td></tr><tr><td>A13</td><td>0:42.9</td><td>His suit balloons; he vents air and squeezes in head first</td><td>180</td><td>306 s</td></tr><tr><td>A14</td><td>0:48.9</td><td>2013: inside Parmitano&#x27;s helmet, water covers his view (recreation)</td><td>151</td><td>652 s</td></tr><tr><td>A15</td><td>0:53.9</td><td>He pulls himself home along the cable</td><td>71</td><td>226 s</td></tr><tr><td>A16</td><td>0:56.3</td><td>Orbital sunrise behind the station</td><td>67</td><td>128 s</td></tr><tr><td>A17</td><td>0:58.6</td><td>“Yet.” A hook&#x27;s gate creeps open</td><td>44</td><td>151 s</td></tr></table>
+
+<h2>Tokens for one video</h2>
+<p>Counted from Claude Code's own log of every reply from Bob's request (11:27 UTC, 13 Dec) to publishing: <b>187</b> replies.
+Output (text Claude wrote: code, script, page) <b>165,638</b> tokens. New input written to cache <b>431,709</b>. Input re-read from cache <b>43,796,749</b>. Total <b>44,394,514</b>.
+Most of the total is the conversation being re-read from cache on every step; that part is billed at a tenth of the normal input price.</p>
+
+<h2>Script (voice-over)</h2>
+<pre>Two hundred fifty miles above Earth, your safety tether snaps.
+
+You don&#x27;t fall. You and the station are both flying at seventeen thousand five hundred miles an hour. You just drift. Slowly. Away.
+
+That&#x27;s why spacewalkers clip on twice, and never unhook one before the other is locked.
+
+If both fail, there&#x27;s one last chance. A tiny jetpack called SAFER. Twenty-four nitrogen thrusters. One button stops your tumble. Then you fly home with a joystick.
+
+But it only carries three pounds of gas. Miss, and no one can reach you. Your suit holds about eight hours of oxygen. Then your orbit drags you down, and you burn up like a meteor.
+
+It almost happened. Nineteen sixty-five. Alexei Leonov, the first man to walk in space. His suit ballooned so stiff he couldn&#x27;t fit back inside. He let his air out, and squeezed through head first.
+
+Twenty thirteen. Water floods Luca Parmitano&#x27;s helmet. He can&#x27;t see. He can&#x27;t hear. He pulls himself home along his cable.
+
+No astronaut has ever floated away. Yet.</pre>
+
+<h2>Code</h2>
+<p class="files"><a href="code/space3.py">space3.py</a><a href="code/shots3.py">shots3.py</a><a href="code/lib2.py">lib2.py</a><a href="code/prep_assets.py">prep_assets.py</a><a href="code/earth_tiles.py">earth_tiles.py</a><a href="code/night_tiles.py">night_tiles.py</a><a href="code/render_all3.ps1">render_all3.ps1</a><a href="code/mcp.py">mcp.py</a><a href="code/s03.py">s03.py</a><a href="code/subs.py">subs.py</a><a href="code/audio.py">audio.py</a><a href="code/mix.sh">mix.sh</a><a href="code/assemble.py">assemble.py</a></p>
+
+<h2>Sources for the facts</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Simplified_Aid_For_EVA_Rescue" target="_blank" rel="noopener">SAFER: 24 nitrogen thrusters, about 3 lb of gas, self-rescue only</a></li>
+<li><a href="https://www.nasa.gov/general/10-years-ago-eva-23-how-a-high-visibility-close-call-cut-short-a-spacewalk" target="_blank" rel="noopener">EVA 23, 16 July 2013: water in Luca Parmitano's helmet (NASA)</a></li>
+<li><a href="https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Volare/Highlights/Spacewalk_ends_early" target="_blank" rel="noopener">Spacewalk ends early (ESA)</a></li>
+<li><a href="https://www.space.com/28858-first-spacewalk-alexei-leonov-50th-anniversary.html" target="_blank" rel="noopener">Leonov, 18 March 1965: first spacewalk, ballooned suit, vented air to get back in (Space.com)</a></li>
+<li><a href="https://www.smithsonianmag.com/air-space-magazine/turns-out-alexei-leonovs-first-spacewalk-wasnt-quite-dramatic-we-thought-180974522/" target="_blank" rel="noopener">Leonov's suit pressure 5.8 → 3.9 psi (Smithsonian Air &amp; Space)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Extravehicular_Mobility_Unit" target="_blank" rel="noopener">EMU spacesuit: about 8.5 hours of life support including a 30-minute reserve</a></li>
+<li><a href="https://www.space.com/spacewalk-history.html" target="_blank" rel="noopener">Station and spacewalkers move at about 17,500 mph (Space.com)</a></li>
+<li><a href="https://gibs.earthdata.nasa.gov/" target="_blank" rel="noopener">NASA GIBS: VIIRS true colour (26 Apr 2024) and Black Marble imagery used for the Earth</a></li>
+<li><a href="https://github.com/nasa/NASA-3D-Resources" target="_blank" rel="noopener">NASA 3D Resources: ISS, EMU and Gemini suit models</a></li>
+</ul>
+</main></body></html>
