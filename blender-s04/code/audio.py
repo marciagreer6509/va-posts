@@ -48,13 +48,13 @@ def rolling(a, b, rate, g):                             # ball rolling on the wo
 # ---------- room: crowd murmur + far slots, the whole film
 crowd = sum(bp(rng.standard_normal(N), 250 + 120 * k, 1300 + 200 * k) * (0.6 + 0.4 * np.sin(2 * np.pi * (0.7 + 0.37 * k) * t + k)) for k in range(5))
 crowd /= np.abs(crowd).max()
-add(crowd * (0.10 + 0.08 * env(58.9, 64.2, 1.0, 0.5)) * (1 - 0.8 * env(44.8, 52.5, 0.2, 0.2)), 0.6)
+add(lp(crowd, 900) * (0.045 + 0.06 * env(58.9, 64.2, 1.0, 0.5)) * (1 - 0.8 * env(44.8, 52.5, 0.2, 0.2)), 0.6)
 def jingle(at, base, g, steps=(0, 4, 7, 12, 16), dt=0.07):
     for k, st in enumerate(steps): add(ding(at + k * dt, base * 2 ** (st / 12), g), 1.0, 0.4 * ((k % 2) * 2 - 1))
 for at in (1.2, 9.5, 23.8, 33.1): jingle(at, 1046, 0.025)                       # far away slots
 # ---------- C01 hook: ball racing round the track + rotor whir
-add(rolling(0.0, 4.5, 2.4, 0.45), 0.8); add(tone([92, 184], 0.0, 4.5, 0.08), 0.6)
-add(whoosh(0.0, 0.6, 0.5, 400, 5000), 0.6)
+add(lp(rolling(0.0, 4.5, 2.4, 0.45), 1400), 0.45)                  # v2: under the voice, no hiss in the speech band; add(tone([92, 184], 0.0, 4.5, 0.08), 0.6)
+add(whoosh(0.0, 0.6, 0.5, 400, 5000), 0.35)
 # C02/C03 chips
 for k in range(10): clack(4.66 + k * 0.035 + rng.random() * 0.02, 0.35, 0.1)
 clack(6.2, 0.9); clack(6.33, 0.35); click(6.38, 0.15, 3000)
@@ -87,7 +87,7 @@ add(hp(crack, 1500) * 0.5 + bp(white, 500, 3500) * env(44.8, 52.5, 0.3, 0.3) * 0
 for k in range(26): click(45.2 + k * 4 / 30, 0.45, 3400, 0.02, 0.2 * ((k % 2) * 2 - 1))
 add(bp(white, 900, 5000) * env(51.03, 51.6, 0.03, 0.25), 0.16); add(hit(51.03, 0.5, 120, 50, 0.4, 0.4), 0.6)
 # C15 ball circling forever
-add(rolling(52.5, 58.95, 1.6, 0.32), 0.8)
+add(lp(rolling(52.5, 58.95, 1.6, 0.32), 1400), 0.5)
 # C16 slot floor: jingles everywhere + final hit
 for at in np.arange(59.0, 63.6, 0.55): jingle(at + rng.random() * 0.2, rng.choice([784, 880, 1046, 1175]), 0.05, dt=0.055)
 add(hit(62.7, 1.4, 55, 28, 1.1, 0.2), 0.9)
