@@ -587,14 +587,27 @@ SHOTS = {k: globals()[k] for k in DUR}
 def build(shot):
     reset(); _chipmesh.clear(); random.seed(7); return SHOTS[shot]()
 
+# 16:9 version: same scenes and camera paths, frame 1920x1080. Short side (now vertical) sees LAND_K x what the
+# vertical cut saw across; LAND_FIX = per-shot (k, camera nudge toward/away from target) after test stills.
+LAND_K = 1.15
+LAND_FIX = {'C04': {'k': 1.0}, 'C05': {'k': 1.0}, 'C08': {'k': 0.8}, 'C09': {'k': 0.7}, 'C10': {'k': 0.9},
+            'C14': {'k': 0.8}, 'C15': {'k': 0.85}}
+def landscape(sc, shot):
+    k = LAND_FIX.get(shot, {}).get('k', LAND_K)
+    sc.render.resolution_x, sc.render.resolution_y = 1920, 1080
+    cd = sc.camera.data; cd.sensor_fit = 'VERTICAL'; cd.sensor_height = 36 * k
+
 if __name__ == '__main__' and '--' in sys.argv:
     a = sys.argv[sys.argv.index('--') + 1:]
-    shot, mode = a[0], a[1]; build(shot)
+    LAND = 'land' in a; a = [x for x in a if x != 'land']
+    if LAND: FR = FR + '_16x9'
+    shot, mode = a[0], a[1]; sc = build(shot)
+    if LAND: landscape(sc, shot)
     if mode == 'still':
         bpy.context.scene.render.resolution_percentage = 50
         frames = [int(x) for x in a[2].split(',')] if len(a) > 2 else [DUR[shot] // 2]
         os.makedirs(out_dir(), exist_ok=True)
-        for f in frames: render_still(os.path.join(out_dir(), f'{shot}_f{f:03d}.jpg'), f)
+        for f in frames: render_still(os.path.join(out_dir(), f'{shot}{"_L" if LAND else ""}_f{f:03d}.jpg'), f)
         print('STILLS DONE', shot, flush=True)
     elif mode == 'final':
         render_anim(os.path.join(FR, shot)); print('DONE', shot, flush=True)
