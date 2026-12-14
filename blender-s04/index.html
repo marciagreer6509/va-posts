@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Story 4: Why the casino always wins</title>
+<!-- blender-s04-v1 -->
+<style>
+:root{--bg:#0d0f12;--card:#161a1f;--ink:#e9edf1;--mute:#9aa4ae;--acc:#ffb020;--line:#262c33}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:28px 18px 80px}h1{font-size:28px;margin:0 0 6px}h2{font-size:20px;margin:40px 0 12px;color:var(--acc)}
+.sub{color:var(--mute);margin:0 0 22px}.vid{display:flex;justify-content:center;background:#000;border-radius:14px;overflow:hidden}
+video{width:100%;max-width:430px;aspect-ratio:9/16;display:block}.dl{text-align:center;margin:10px 0 0}.dl a{color:var(--acc)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:22px 0}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}.fact b{display:block;font-size:22px}.fact span{color:var(--mute);font-size:13px}
+ol.steps{padding-left:0;list-style:none;counter-reset:s}ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 14px 14px 54px;margin:0 0 10px;position:relative}
+ol.steps li:before{content:counter(s);position:absolute;left:14px;top:13px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#000;font-weight:800;display:flex;align-items:center;justify-content:center}
+ol.steps b{display:block;margin-bottom:2px}.mute{color:var(--mute)}table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}th{color:var(--mute);font-weight:600}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.gal img{width:100%;border-radius:6px;display:block}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;white-space:pre-wrap;font:14px/1.5 ui-monospace,Consolas,monospace}
+a{color:#7cc4ff}.files a{display:inline-block;margin:0 14px 6px 0}code{background:#1d2229;padding:1px 5px;border-radius:4px}
+@media(max-width:560px){.gal{grid-template-columns:repeat(2,1fr)}}
+</style></head><body><main>
+<h1>Story 4: Why the casino always wins</h1>
+<p class="sub">64-second vertical short, made end to end with Claude Code and Blender on the RTX 5090.</p>
+<div class="vid"><video src="casino_what_if.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video></div>
+<p class="dl"><a href="casino_what_if.mp4" download>Download the MP4</a> · 1080×1920 · 30 fps · 64 s · <a href="../blender-s01/">Story 1</a> · <a href="../blender-s02/">Story 2</a> · <a href="../blender-s03/">Story 3</a></p>
+
+<div class="facts">
+<div class="fact"><b>1,920</b><span>frames rendered in Blender</span></div>
+<div class="fact"><b>44 min</b><span>render time of the final cut (RTX 5090)</span></div>
+<div class="fact"><b>44 min</b><span>GPU time incl. re-renders</span></div>
+<div class="fact"><b>1.4 s</b><span>per frame, 1080×1920</span></div>
+<div class="fact"><b>20.6 M</b><span>Claude tokens for this video</span></div>
+<div class="fact"><b>$0</b><span>spent on assets or services</span></div>
+</div>
+
+<h2>How it is made, start to end</h2>
+<ol class="steps">
+<li><b>Story and maths</b>An American wheel has 38 pockets: 18 red, 18 black and 2 green (0 and 00). Red pays even money, so the house keeps 2 of every 38 dollars bet: 5.26 %. Betting $10 on red from $1,000, the exact gambler's-ruin formula gives a 1 in 37,650 chance of reaching $2,000 before $0. Doubling after each loss (the Martingale) breaks after 6 misses in a row (about 1 try in 47): the 7th bet is $640 and only $370 is left. 162 words.</li>
+<li><b>Voice</b>Gemini TTS, model 2.5 Flash TTS, voice “Algenib”, with an acting direction (low, confident, a little ominous, punch the numbers). Takes on three Gemini models; the take with no repeated or missing words was kept, its pauses tightened to 0.45 s and the pace raised 8 % to 63 s. Whisper gives every word's start and end; those times drive the cut, captions and labels.</li>
+<li><b>The wheel, built in code</b>A real American roulette wheel: 38 pockets in the true wheel order (0, 28, 9, 26 … 14, 2), chrome frets, a sloped number ring, wooden bowl and ball track with 8 diamond deflectors, turret. The ball's path is solved backwards so it lands in the pocket the story needs; it slows, drops over the deflectors and rattles across the frets.</li>
+<li><b>Chips and table</b>Chips with printed faces and edge inserts (drawn in Python), a full printed American layout on suede felt, Poly Haven textures, chandeliers and bar chairs, a slot floor of 44 machines with lit screens. Casino lights in the background turn into soft bokeh through the lens.</li>
+<li><b>Full render on the 5090</b>Cycles with OptiX, adaptive sampling and the OptiX denoiser, 1080×1920 at 30 fps, motion blur and depth of field. The RTX PRO 6000 was not used.</li>
+<li><b>Sound and music</b>The ball rolling on the wood, the rattle on the frets, chips clacking, a felt rake, a casino crowd, slot jingles, a heartbeat, a gramophone crackle for 1913 and a noir bass pulse in D minor, all synthesized in Python. The music ducks under the voice; the mix is at −15 LUFS.</li>
+<li><b>Captions, labels, grade</b>Word-by-word captions, fact labels (18 RED, 2 GREEN, 5.26 %, 1 IN 37,650, LOSS 1–6, BLACK ×1–26), RECREATION tag. 1913 is graded sepia; highlights get a soft bloom.</li>
+</ol>
+
+<h2>Frames from the final video</h2>
+<div class="gal"><img src="still_1.jpg" alt="frame 1" loading="lazy"><img src="still_2.jpg" alt="frame 2" loading="lazy"><img src="still_3.jpg" alt="frame 3" loading="lazy"><img src="still_4.jpg" alt="frame 4" loading="lazy"><img src="still_5.jpg" alt="frame 5" loading="lazy"><img src="still_6.jpg" alt="frame 6" loading="lazy"><img src="still_7.jpg" alt="frame 7" loading="lazy"><img src="still_8.jpg" alt="frame 8" loading="lazy"></div>
+
+<h2>Shot list and render times</h2>
+<table><tr><th>Shot</th><th>Starts</th><th>What you see</th><th>Frames</th><th>Render</th></tr><tr><td>C01</td><td>0:00</td><td>Macro: the wheel racing, the ball streaking round the track</td><td>132</td><td>193 s</td></tr><tr><td>C02</td><td>0:04.4</td><td>$1,000: five stacks of twenty $10 chips</td><td>42</td><td>58 s</td></tr><tr><td>C03</td><td>0:05.8</td><td>One $10 chip lands on the red diamond</td><td>75</td><td>91 s</td></tr><tr><td>C04</td><td>0:08.3</td><td>Top-down: the red pockets light up</td><td>93</td><td>120 s</td></tr><tr><td>C05</td><td>0:11.4</td><td>Counting: 18 red, then 18 black</td><td>87</td><td>121 s</td></tr><tr><td>C06</td><td>0:14.3</td><td>Macro: the two green pockets, 0 and 00</td><td>99</td><td>195 s</td></tr><tr><td>C07</td><td>0:17.6</td><td>The ball drops and settles in green 0</td><td>99</td><td>204 s</td></tr><tr><td>C08</td><td>0:20.9</td><td>1 chip of every 19 slides to the house (5.26%)</td><td>147</td><td>184 s</td></tr><tr><td>C09</td><td>0:25.8</td><td>A simulated $1,000 bankroll at $10 a spin drifts to $0, never touching $2,000</td><td>174</td><td>115 s</td></tr><tr><td>C10</td><td>0:31.6</td><td>Martingale: stacks of 1, 2, 4, 8, 16, 32 chips</td><td>123</td><td>138 s</td></tr><tr><td>C11</td><td>0:35.7</td><td>Six losses raked away; the $640 bet you cannot cover</td><td>171</td><td>169 s</td></tr><tr><td>C12</td><td>0:41.4</td><td>The last chips are swept: $0</td><td>102</td><td>106 s</td></tr><tr><td>C13</td><td>0:44.8</td><td>Monte Carlo 1913: black 26 times in a row (recreation)</td><td>141</td><td>220 s</td></tr><tr><td>C14</td><td>0:49.5</td><td>The red bets that were “due”, swept away</td><td>90</td><td>120 s</td></tr><tr><td>C15</td><td>0:52.5</td><td>The wheel has no memory: it just keeps turning</td><td>192</td><td>270 s</td></tr><tr><td>C16</td><td>0:58.9</td><td>The slot floor: no clocks, no windows</td><td>153</td><td>354 s</td></tr></table>
+
+<h2>Tokens for one video</h2>
+<p>Counted from Claude Code's own log of every reply from Bob's go (00:30 UTC, 14 Dec) to publishing: <b>84</b> replies.
+Output (text Claude wrote: code, script, page) <b>98,894</b> tokens. New input written to cache <b>171,450</b>. Input re-read from cache <b>20,363,699</b>. Total <b>20,634,223</b>.
+Most of the total is the conversation being re-read from cache on every step; that part is billed at a tenth of the normal input price.</p>
+
+<h2>Script (voice-over)</h2>
+<pre>The casino will take your money, and it never has to cheat.
+Walk in with a thousand dollars. Ten bucks on red, every spin. Nearly half the wheel is red. Fair, right?
+Count again. Eighteen red. Eighteen black. And two green pockets: zero, and double zero.
+Those two slots are the whole business. On every bet, the house keeps about five cents of every dollar. Forever.
+Your odds of doubling that thousand before you go broke? One in thirty-seven thousand.
+So you try the famous trick: double your bet after every loss. Miss six in a row, about once in every forty-seven tries, and you can&#x27;t cover the next bet. The thousand is gone.
+And streaks happen. Monte Carlo, 1913: black came up twenty-six times in a row. Gamblers lost millions betting that red was due.
+The wheel has no memory. The house doesn&#x27;t need luck. It just needs you to keep playing.
+That&#x27;s why there are no clocks... and no windows.</pre>
+
+<h2>Code</h2>
+<p class="files"><a href="code/shots4.py">shots4.py</a><a href="code/lib2.py">lib2.py</a><a href="code/make_tex.py">make_tex.py</a><a href="code/fetch_ph4.py">fetch_ph4.py</a><a href="code/render_all4.ps1">render_all4.ps1</a><a href="code/gtts.py">gtts.py</a><a href="code/s04.py">s04.py</a><a href="code/subs.py">subs.py</a><a href="code/audio.py">audio.py</a><a href="code/mix.sh">mix.sh</a><a href="code/assemble.py">assemble.py</a></p>
+
+<h2>Sources for the facts</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Roulette" target="_blank" rel="noopener">Roulette: American wheel (0 and 00), 38 pockets, pocket order, 5.26 % house edge</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Gambler%27s_ruin" target="_blank" rel="noopener">Gambler's ruin: the formula behind 1 in 37,650</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Martingale_(betting_system)" target="_blank" rel="noopener">Martingale betting system: why doubling after a loss fails</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Gambler%27s_fallacy" target="_blank" rel="noopener">Gambler's fallacy: Monte Carlo Casino, 18 August 1913, the ball fell in black 26 times in a row</a></li>
+<li><a href="https://www.casino.org/news/vegas-myths-busted-casinos-sunlight-and-clocks-to-trick-gamblers/" target="_blank" rel="noopener">No clocks, no windows: classic Las Vegas floors really had neither, but casino-design author Bill Friedman says players asked for it, so the “to keep you playing” reason is disputed (Casino.org)</a></li>
+</ul>
+</main></body></html>
