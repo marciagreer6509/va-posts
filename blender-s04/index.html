@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Story 4: Why the casino always wins</title>
-<!-- blender-s04-v1 -->
+<!-- blender-s04-v2 -->
 <style>
 :root{--bg:#0d0f12;--card:#161a1f;--ink:#e9edf1;--mute:#9aa4ae;--acc:#ffb020;--line:#262c33}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 main{max-width:880px;margin:0 auto;padding:28px 18px 80px}h1{font-size:28px;margin:0 0 6px}h2{font-size:20px;margin:40px 0 12px;color:var(--acc)}
 .sub{color:var(--mute);margin:0 0 22px}.vid{display:flex;justify-content:center;background:#000;border-radius:14px;overflow:hidden}
-video{width:100%;max-width:430px;aspect-ratio:9/16;display:block}.dl{text-align:center;margin:10px 0 0}.dl a{color:var(--acc)}
+video{width:100%;max-width:430px;aspect-ratio:9/16;display:block}.wide video{max-width:100%;aspect-ratio:16/9}.dl{text-align:center;margin:10px 0 0}.dl a{color:var(--acc)}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:22px 0}
 .fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}.fact b{display:block;font-size:22px}.fact span{color:var(--mute);font-size:13px}
 ol.steps{padding-left:0;list-style:none;counter-reset:s}ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 14px 14px 54px;margin:0 0 10px;position:relative}
@@ -20,27 +20,30 @@ a{color:#7cc4ff}.files a{display:inline-block;margin:0 14px 6px 0}code{backgroun
 @media(max-width:560px){.gal{grid-template-columns:repeat(2,1fr)}}
 </style></head><body><main>
 <h1>Story 4: Why the casino always wins</h1>
-<p class="sub">64-second vertical short, made end to end with Claude Code and Blender on the RTX 5090.</p>
+<p class="sub">64-second short in vertical 9:16 and landscape 16:9, made end to end with Claude Code and Blender on the RTX 5090.</p>
 <div class="vid"><video src="casino_what_if.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video></div>
 <p class="dl"><a href="casino_what_if.mp4" download>Download the MP4</a> · 1080×1920 · 30 fps · 64 s · <a href="../blender-s01/">Story 1</a> · <a href="../blender-s02/">Story 2</a> · <a href="../blender-s03/">Story 3</a></p>
+<h2>16:9 version (YouTube / landscape)</h2>
+<div class="vid wide"><video src="casino_what_if_16x9.mp4" poster="poster_16x9.jpg" controls playsinline preload="metadata"></video></div>
+<p class="dl"><a href="casino_what_if_16x9.mp4" download>Download the 16:9 MP4</a> · 1920×1080 · 30 fps · 64 s · same scenes, voice and sound, every camera re-framed for the wide frame, 1,920 frames re-rendered on the 5090 in 47 min</p>
 
 <div class="facts">
 <div class="fact"><b>1,920</b><span>frames rendered in Blender</span></div>
 <div class="fact"><b>44 min</b><span>render time of the final cut (RTX 5090)</span></div>
 <div class="fact"><b>44 min</b><span>GPU time incl. re-renders</span></div>
 <div class="fact"><b>1.4 s</b><span>per frame, 1080×1920</span></div>
-<div class="fact"><b>20.6 M</b><span>Claude tokens for this video</span></div>
+<div class="fact"><b>34.2 M</b><span>Claude tokens for this video</span></div>
 <div class="fact"><b>$0</b><span>spent on assets or services</span></div>
 </div>
 
 <h2>How it is made, start to end</h2>
 <ol class="steps">
 <li><b>Story and maths</b>An American wheel has 38 pockets: 18 red, 18 black and 2 green (0 and 00). Red pays even money, so the house keeps 2 of every 38 dollars bet: 5.26 %. Betting $10 on red from $1,000, the exact gambler's-ruin formula gives a 1 in 37,650 chance of reaching $2,000 before $0. Doubling after each loss (the Martingale) breaks after 6 misses in a row (about 1 try in 47): the 7th bet is $640 and only $370 is left. 162 words.</li>
-<li><b>Voice</b>Gemini TTS, model 2.5 Flash TTS, voice “Algenib”, with an acting direction (low, confident, a little ominous, punch the numbers). Takes on three Gemini models; the take with no repeated or missing words was kept, its pauses tightened to 0.45 s and the pace raised 8 % to 63 s. Whisper gives every word's start and end; those times drive the cut, captions and labels.</li>
+<li><b>Voice</b>Gemini TTS, model 2.5 Flash TTS, voice “Algenib”, with an acting direction (low, confident, a little ominous, punch the numbers). v2 (after review): the first version cut pauses inside the read and chopped a word, so the voice was re-recorded at a brisker pace (59 s, every word checked against the script) and placed sentence by sentence on the picture, never cut inside a word; only two sentences are sped up (13 % and 16 %). Whisper gives every word's start and end; those times drive the cut, captions and labels.</li>
 <li><b>The wheel, built in code</b>A real American roulette wheel: 38 pockets in the true wheel order (0, 28, 9, 26 … 14, 2), chrome frets, a sloped number ring, wooden bowl and ball track with 8 diamond deflectors, turret. The ball's path is solved backwards so it lands in the pocket the story needs; it slows, drops over the deflectors and rattles across the frets.</li>
 <li><b>Chips and table</b>Chips with printed faces and edge inserts (drawn in Python), a full printed American layout on suede felt, Poly Haven textures, chandeliers and bar chairs, a slot floor of 44 machines with lit screens. Casino lights in the background turn into soft bokeh through the lens.</li>
 <li><b>Full render on the 5090</b>Cycles with OptiX, adaptive sampling and the OptiX denoiser, 1080×1920 at 30 fps, motion blur and depth of field. The RTX PRO 6000 was not used.</li>
-<li><b>Sound and music</b>The ball rolling on the wood, the rattle on the frets, chips clacking, a felt rake, a casino crowd, slot jingles, a heartbeat, a gramophone crackle for 1913 and a noir bass pulse in D minor, all synthesized in Python. The music ducks under the voice; the mix is at −15 LUFS.</li>
+<li><b>Sound and music</b>The ball rolling on the wood, the rattle on the frets, chips clacking, a felt rake, a casino crowd, slot jingles, a heartbeat, a gramophone crackle for 1913 and a noir bass pulse in D minor, all synthesized in Python. v2 mix: the voice leads, at least 14 dB above music and effects in the speech band (v1 had only 2–3 dB in the opening seconds, so the words were lost); the ball roll and crowd sit below the voice, music 8 dB lower with hard ducking; −14 LUFS.</li>
 <li><b>Captions, labels, grade</b>Word-by-word captions, fact labels (18 RED, 2 GREEN, 5.26 %, 1 IN 37,650, LOSS 1–6, BLACK ×1–26), RECREATION tag. 1913 is graded sepia; highlights get a soft bloom.</li>
 </ol>
 
@@ -51,8 +54,8 @@ a{color:#7cc4ff}.files a{display:inline-block;margin:0 14px 6px 0}code{backgroun
 <table><tr><th>Shot</th><th>Starts</th><th>What you see</th><th>Frames</th><th>Render</th></tr><tr><td>C01</td><td>0:00</td><td>Macro: the wheel racing, the ball streaking round the track</td><td>132</td><td>193 s</td></tr><tr><td>C02</td><td>0:04.4</td><td>$1,000: five stacks of twenty $10 chips</td><td>42</td><td>58 s</td></tr><tr><td>C03</td><td>0:05.8</td><td>One $10 chip lands on the red diamond</td><td>75</td><td>91 s</td></tr><tr><td>C04</td><td>0:08.3</td><td>Top-down: the red pockets light up</td><td>93</td><td>120 s</td></tr><tr><td>C05</td><td>0:11.4</td><td>Counting: 18 red, then 18 black</td><td>87</td><td>121 s</td></tr><tr><td>C06</td><td>0:14.3</td><td>Macro: the two green pockets, 0 and 00</td><td>99</td><td>195 s</td></tr><tr><td>C07</td><td>0:17.6</td><td>The ball drops and settles in green 0</td><td>99</td><td>204 s</td></tr><tr><td>C08</td><td>0:20.9</td><td>1 chip of every 19 slides to the house (5.26%)</td><td>147</td><td>184 s</td></tr><tr><td>C09</td><td>0:25.8</td><td>A simulated $1,000 bankroll at $10 a spin drifts to $0, never touching $2,000</td><td>174</td><td>115 s</td></tr><tr><td>C10</td><td>0:31.6</td><td>Martingale: stacks of 1, 2, 4, 8, 16, 32 chips</td><td>123</td><td>138 s</td></tr><tr><td>C11</td><td>0:35.7</td><td>Six losses raked away; the $640 bet you cannot cover</td><td>171</td><td>169 s</td></tr><tr><td>C12</td><td>0:41.4</td><td>The last chips are swept: $0</td><td>102</td><td>106 s</td></tr><tr><td>C13</td><td>0:44.8</td><td>Monte Carlo 1913: black 26 times in a row (recreation)</td><td>141</td><td>220 s</td></tr><tr><td>C14</td><td>0:49.5</td><td>The red bets that were “due”, swept away</td><td>90</td><td>120 s</td></tr><tr><td>C15</td><td>0:52.5</td><td>The wheel has no memory: it just keeps turning</td><td>192</td><td>270 s</td></tr><tr><td>C16</td><td>0:58.9</td><td>The slot floor: no clocks, no windows</td><td>153</td><td>354 s</td></tr></table>
 
 <h2>Tokens for one video</h2>
-<p>Counted from Claude Code's own log of every reply from Bob's go (00:30 UTC, 14 Dec) to publishing: <b>84</b> replies.
-Output (text Claude wrote: code, script, page) <b>98,894</b> tokens. New input written to cache <b>171,450</b>. Input re-read from cache <b>20,363,699</b>. Total <b>20,634,223</b>.
+<p>Counted from Claude Code's own log of every reply from Bob's go (00:30 UTC, 14 Dec) to publishing: <b>157</b> replies.
+Output (text Claude wrote: code, script, page) <b>145,286</b> tokens. New input written to cache <b>377,697</b>. Input re-read from cache <b>33,636,418</b>. Total <b>34,159,737</b>.
 Most of the total is the conversation being re-read from cache on every step; that part is billed at a tenth of the normal input price.</p>
 
 <h2>Script (voice-over)</h2>
@@ -67,7 +70,7 @@ The wheel has no memory. The house doesn&#x27;t need luck. It just needs you to 
 That&#x27;s why there are no clocks... and no windows.</pre>
 
 <h2>Code</h2>
-<p class="files"><a href="code/shots4.py">shots4.py</a><a href="code/lib2.py">lib2.py</a><a href="code/make_tex.py">make_tex.py</a><a href="code/fetch_ph4.py">fetch_ph4.py</a><a href="code/render_all4.ps1">render_all4.ps1</a><a href="code/gtts.py">gtts.py</a><a href="code/s04.py">s04.py</a><a href="code/subs.py">subs.py</a><a href="code/audio.py">audio.py</a><a href="code/mix.sh">mix.sh</a><a href="code/assemble.py">assemble.py</a></p>
+<p class="files"><a href="code/shots4.py">shots4.py</a><a href="code/lib2.py">lib2.py</a><a href="code/make_tex.py">make_tex.py</a><a href="code/fetch_ph4.py">fetch_ph4.py</a><a href="code/render_all4.ps1">render_all4.ps1</a><a href="code/gtts.py">gtts.py</a><a href="code/fit.py">fit.py</a><a href="code/s04.py">s04.py</a><a href="code/subs.py">subs.py</a><a href="code/audio.py">audio.py</a><a href="code/mix.sh">mix.sh</a><a href="code/assemble.py">assemble.py</a></p>
 
 <h2>Sources for the facts</h2>
 <ul>
