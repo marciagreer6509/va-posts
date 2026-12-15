@@ -52,7 +52,17 @@ Their mail shows on your <b>INBOX PAGE</b> (no login, updates by itself):<br>
 <li>A picture check appears → solve it yourself.</li>
 <li>INBOX PAGE → find the mail to your address → click the bold link.</li>
 <li>Open <a href="https://app.mailjet.com/account/apikeys" target="_blank">app.mailjet.com/account/apikeys</a></li>
-<li>Copy <b>API Key</b> AND <b>Secret Key</b> (2 values).</li>
+<li>Box <b>"Account activation is required"</b> appears → click <b>Go to activation page</b>. Answer with these:
+<div class="box">
+Website: <code>https://panel.getarculus.team</code><br>
+Type of emails: <b>Transactional</b> → <code>Account emails for our own users: sign-up confirmation, login codes, password reset and notices about their hosting account.</code><br>
+Where your contacts come from: <code>Only people who created an account on our website themselves. No bought or rented lists.</code><br>
+Emails per month: pick the <b>smallest</b> number in the list.<br>
+A question not listed here → screenshot it → send to Bob, then go on to the next account.
+</div></li>
+<li>Submit → open <a href="https://app.mailjet.com/account/apikeys" target="_blank">app.mailjet.com/account/apikeys</a> again.</li>
+<li>Keys there → copy <b>API Key</b> AND <b>Secret Key</b> (2 values), status <b>working</b>.<br>
+Still blocked / "under review" → send back the password, status <b>under review</b>, and paste Mailjet's exact words. Then go on to the next account. Check this account again later.</li>
 </ol>
 
 <h2>3) SMTP2GO — 3 accounts</h2>
