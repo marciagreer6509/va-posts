@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Mail service signups — VA steps</title>
+<style>
+:root{--bg:#fff;--ink:#16202e;--mute:#5b6878;--line:#dde3ea;--card:#f6f8fb;--acc:#1a7f5a;--warn:#b4560b}
+@media(prefers-color-scheme:dark){:root{--bg:#0f141c;--ink:#e6ecf5;--mute:#9aa7b8;--line:#263142;--card:#161e2a;--acc:#3fc28d;--warn:#f0a04b}}
+html[data-t=light]{--bg:#fff;--ink:#16202e;--mute:#5b6878;--line:#dde3ea;--card:#f6f8fb;--acc:#1a7f5a;--warn:#b4560b}
+html[data-t=dark]{--bg:#0f141c;--ink:#e6ecf5;--mute:#9aa7b8;--line:#263142;--card:#161e2a;--acc:#3fc28d;--warn:#f0a04b}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:820px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+ol{padding-left:22px;margin:6px 0}li{margin:5px 0}
+.m{color:var(--mute);font-size:13.5px}.w{color:var(--warn);font-weight:600}
+code{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:13.5px}
+button.c{font:12px system-ui;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:2px 8px;cursor:pointer;margin-left:4px}
+button.c.ok{border-color:var(--acc);color:var(--acc)}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;white-space:pre-wrap;margin:6px 0}
+a{color:var(--acc)}#tg{float:right;font:13px system-ui;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:4px 10px;cursor:pointer}
+.box{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+</style></head><body><main>
+<button id="tg">Dark / Light</button>
+<h1>Mail service signups</h1>
+<div class="m">11 accounts · 4 services · 15 Dec 2026</div>
+
+<h2>Before EVERY account (all 11)</h2>
+<ol>
+<li>Open a <b>new Chrome profile</b> for this account.</li>
+<li>Take a <b>new sticky proxy</b> from Proxy Desk (as you already do) and use it in that profile.</li>
+<li>Make a <b>new password</b>: 14+ characters, letters + numbers + a symbol. Never the same twice.</li>
+<li>Verification emails arrive in the <b>Arculus Panel → Mail</b>.<br>
+<span class="m">Panel login: Accounts map → "Arculus Panel" → user <code>va</code>.</span> <a href="https://panel.getarculus.team" target="_blank">panel.getarculus.team</a></li>
+</ol>
+
+<h2>1) RESEND — 3 accounts</h2>
+<div class="box">Emails: <code>resend1@getarculus.team</code><code>resend2@getarculus.team</code><code>resend3@getarculus.team</code></div>
+<ol>
+<li>Open <a href="https://resend.com/signup" target="_blank">resend.com/signup</a></li>
+<li>Email = one address above. Password = your new password. Click <b>Create account</b>.</li>
+<li>Panel → Mail → open the mail from Resend → click the confirm link.</li>
+<li>Open <a href="https://resend.com/api-keys" target="_blank">resend.com/api-keys</a> → <b>Create API Key</b>.</li>
+<li>Name: <code>Arculus</code> · Permission: <b>Full access</b> → create.</li>
+<li>Copy the key (starts with <code>re_</code>). <span class="w">It is shown ONLY ONCE.</span></li>
+</ol>
+
+<h2>2) MAILJET — 3 accounts</h2>
+<div class="box">Emails: <code>mailjet@getarculus.team</code><code>mailjet2@getarculus.team</code><code>mailjet3@getarculus.team</code></div>
+<ol>
+<li>Open <a href="https://app.mailjet.com/signup" target="_blank">app.mailjet.com/signup</a></li>
+<li>Email = one address above. Password = your new password.</li>
+<li>Name: <code>Arculus Team</code> · Company: <code>Arculus</code></li>
+<li>A picture check appears → solve it yourself.</li>
+<li>Panel → Mail → open the mail from Mailjet → click the activation link.</li>
+<li>Open <a href="https://app.mailjet.com/account/apikeys" target="_blank">app.mailjet.com/account/apikeys</a></li>
+<li>Copy <b>API Key</b> AND <b>Secret Key</b> (2 values).</li>
+</ol>
+
+<h2>3) SMTP2GO — 3 accounts</h2>
+<div class="box">Emails: <code>smtp2go@getarculus.team</code><code>smtp2go2@getarculus.team</code><code>smtp2go3@getarculus.team</code></div>
+<p class="w">Needs a phone that gets SMS. 1 phone number = 1 account. Only 1 number? Make only 1 account.</p>
+<ol>
+<li>Open <a href="https://www.smtp2go.com/pricing/" target="_blank">smtp2go.com/pricing</a> → <b>Sign Up Free</b> (Free plan).</li>
+<li>Work email = one address above · Full Name: <code>Arculus Team</code> · Company: <code>Arculus</code> · Password · Contact Phone Number = your phone.</li>
+<li>Type the 5-digit SMS code.</li>
+<li>Panel → Mail → open the mail from SMTP2GO → click the confirm link.</li>
+<li>Left menu <b>Sending → API Keys</b> → add a new key → description <code>Arculus</code> → save.</li>
+<li>Copy the key (starts with <code>api-</code>).</li>
+</ol>
+
+<h2>4) MAILERSEND — 3 accounts</h2>
+<div class="box">Emails: <code>mailersend@getarculus.team</code><code>mailersend2@getarculus.team</code><code>mailersend3@getarculus.team</code></div>
+<p class="w">MailerSend asks for a card (free plan, no charge). When the card page shows → STOP and message Bob. Go on only with the card Bob gives.</p>
+<ol>
+<li>Open <a href="https://accounts.mailersend.com/signup?plan=free" target="_blank">accounts.mailersend.com/signup</a></li>
+<li>Email = one address above. Password = your new password.</li>
+<li>Panel → Mail → open the mail from MailerSend → click the confirm link.</li>
+<li>Menu <b>Developer Tools → API tokens → Create new token</b>.</li>
+<li>Name: <code>Arculus</code> · Domain: <b>All</b> · Permission: <b>Full access</b> · Expiration: pick the <b>latest date</b> allowed (no date = it dies after 24 hours).</li>
+<li><b>Generate token</b> → copy it. <span class="w">Shown ONLY ONCE.</span></li>
+</ol>
+
+<h2>NOT NOW: Mailgun</h2>
+<p class="m">Skip. Mailgun refused our @getarculus.team address.</p>
+
+<h2>SEND BACK — 1 block per account, to Bob</h2>
+<pre id="tpl">Service:
+Signup email:
+Password:
+Key:
+Secret Key (Mailjet only):
+Phone used (SMTP2GO only):
+Status: working / under review / blocked
+Their exact words (if review or blocked):</pre>
+<button class="c" data-c="tpl">Copy block</button>
+
+<h2>If something is different from these steps</h2>
+<p>Stop. Take a screenshot. Send it to Bob.</p>
+</main>
+<script>
+document.querySelectorAll('code').forEach(c=>{const b=document.createElement('button');b.className='c';b.textContent='Copy';b.onclick=()=>{navigator.clipboard.writeText(c.textContent);b.textContent='Copied';b.classList.add('ok');setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok')},1200)};c.after(b)});
+document.querySelector('[data-c]').onclick=e=>{navigator.clipboard.writeText(document.getElementById('tpl').textContent);e.target.textContent='Copied';e.target.classList.add('ok')};
+const t=localStorage.getItem('vt');if(t)document.documentElement.dataset.t=t;
+document.getElementById('tg').onclick=()=>{const d=document.documentElement,n=(d.dataset.t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark'?'light':'dark';d.dataset.t=n;localStorage.setItem('vt',n)};
+</script></body></html>
