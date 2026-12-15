@@ -20,15 +20,16 @@ a{color:var(--acc)}#tg{float:right;font:13px system-ui;border:1px solid var(--li
 </style></head><body><main>
 <button id="tg">Dark / Light</button>
 <h1>Mail service signups</h1>
-<div class="m">11 accounts · 4 services · 15 Dec 2026</div>
+<div class="m">12 accounts · 4 services · 15 Dec 2026</div>
 
 <h2>Before EVERY account (all 11)</h2>
 <ol>
 <li>Open a <b>new Chrome profile</b> for this account.</li>
 <li>Take a <b>new sticky proxy</b> from Proxy Desk (as you already do) and use it in that profile.</li>
 <li>Make a <b>new password</b>: 14+ characters, letters + numbers + a symbol. Never the same twice.</li>
-<li>Verification emails arrive in the <b>Arculus Panel → Mail</b>.<br>
-<span class="m">Panel login: Accounts map → "Arculus Panel" → user <code>va</code>.</span> <a href="https://panel.getarculus.team" target="_blank">panel.getarculus.team</a></li>
+<li>All 12 email addresses below are ready. You do NOT need any login.<br>
+Their mail shows on your <b>INBOX PAGE</b> (no login, updates by itself):<br>
+<a href="https://panel.getarculus.team/signup-inbox/7cda9c7aa87573ff23bababeaf1a7eb262888427" target="_blank"><b>Open INBOX PAGE</b></a> — keep it open in a separate tab.</li>
 </ol>
 
 <h2>1) RESEND — 3 accounts</h2>
@@ -36,7 +37,7 @@ a{color:var(--acc)}#tg{float:right;font:13px system-ui;border:1px solid var(--li
 <ol>
 <li>Open <a href="https://resend.com/signup" target="_blank">resend.com/signup</a></li>
 <li>Email = one address above. Password = your new password. Click <b>Create account</b>.</li>
-<li>Panel → Mail → open the mail from Resend → click the confirm link.</li>
+<li>INBOX PAGE → find the mail to your address → click the bold link.</li>
 <li>Open <a href="https://resend.com/api-keys" target="_blank">resend.com/api-keys</a> → <b>Create API Key</b>.</li>
 <li>Name: <code>Arculus</code> · Permission: <b>Full access</b> → create.</li>
 <li>Copy the key (starts with <code>re_</code>). <span class="w">It is shown ONLY ONCE.</span></li>
@@ -49,7 +50,7 @@ a{color:var(--acc)}#tg{float:right;font:13px system-ui;border:1px solid var(--li
 <li>Email = one address above. Password = your new password.</li>
 <li>Name: <code>Arculus Team</code> · Company: <code>Arculus</code></li>
 <li>A picture check appears → solve it yourself.</li>
-<li>Panel → Mail → open the mail from Mailjet → click the activation link.</li>
+<li>INBOX PAGE → find the mail to your address → click the bold link.</li>
 <li>Open <a href="https://app.mailjet.com/account/apikeys" target="_blank">app.mailjet.com/account/apikeys</a></li>
 <li>Copy <b>API Key</b> AND <b>Secret Key</b> (2 values).</li>
 </ol>
@@ -61,7 +62,7 @@ a{color:var(--acc)}#tg{float:right;font:13px system-ui;border:1px solid var(--li
 <li>Open <a href="https://www.smtp2go.com/pricing/" target="_blank">smtp2go.com/pricing</a> → <b>Sign Up Free</b> (Free plan).</li>
 <li>Work email = one address above · Full Name: <code>Arculus Team</code> · Company: <code>Arculus</code> · Password · Contact Phone Number = your phone.</li>
 <li>Type the 5-digit SMS code.</li>
-<li>Panel → Mail → open the mail from SMTP2GO → click the confirm link.</li>
+<li>INBOX PAGE → find the mail to your address → click the bold link.</li>
 <li>Left menu <b>Sending → API Keys</b> → add a new key → description <code>Arculus</code> → save.</li>
 <li>Copy the key (starts with <code>api-</code>).</li>
 </ol>
@@ -72,7 +73,7 @@ a{color:var(--acc)}#tg{float:right;font:13px system-ui;border:1px solid var(--li
 <ol>
 <li>Open <a href="https://accounts.mailersend.com/signup?plan=free" target="_blank">accounts.mailersend.com/signup</a></li>
 <li>Email = one address above. Password = your new password.</li>
-<li>Panel → Mail → open the mail from MailerSend → click the confirm link.</li>
+<li>INBOX PAGE → find the mail to your address → click the bold link.</li>
 <li>Menu <b>Developer Tools → API tokens → Create new token</b>.</li>
 <li>Name: <code>Arculus</code> · Domain: <b>All</b> · Permission: <b>Full access</b> · Expiration: pick the <b>latest date</b> allowed (no date = it dies after 24 hours).</li>
 <li><b>Generate token</b> → copy it. <span class="w">Shown ONLY ONCE.</span></li>
@@ -81,23 +82,20 @@ a{color:var(--acc)}#tg{float:right;font:13px system-ui;border:1px solid var(--li
 <h2>NOT NOW: Mailgun</h2>
 <p class="m">Skip. Mailgun refused our @getarculus.team address.</p>
 
-<h2>SEND BACK — 1 block per account, to Bob</h2>
-<pre id="tpl">Service:
-Signup email:
-Password:
-Key:
-Secret Key (Mailjet only):
-Phone used (SMTP2GO only):
-Status: working / under review / blocked
-Their exact words (if review or blocked):</pre>
-<button class="c" data-c="tpl">Copy block</button>
-
+<h2>SEND BACK — after EACH account</h2>
+<ol>
+<li>Open the <a href="https://panel.getarculus.team/signup-inbox/7cda9c7aa87573ff23bababeaf1a7eb262888427" target="_blank"><b>INBOX PAGE</b></a> → scroll to <b>"2. Send back"</b>.</li>
+<li>Pick the service + the signup email.</li>
+<li>Paste: password, API key (Mailjet: also the Secret Key; SMTP2GO: the phone number you used).</li>
+<li>Status: working / under review / blocked / stopped at card page. If review or blocked → paste their exact words.</li>
+<li>Click <b>Send to Bob</b> → it shows "Sent ✓" and the account appears under "3. Already sent".</li>
+</ol>
+<p class="m">Mail on the INBOX PAGE = codes or links also show under "Full text + all links".</p>
 <h2>If something is different from these steps</h2>
-<p>Stop. Take a screenshot. Send it to Bob.</p>
+<p>Stop that account. Take a screenshot. Send it to Bob. Go on with the next account.</p>
 </main>
 <script>
 document.querySelectorAll('code').forEach(c=>{const b=document.createElement('button');b.className='c';b.textContent='Copy';b.onclick=()=>{navigator.clipboard.writeText(c.textContent);b.textContent='Copied';b.classList.add('ok');setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok')},1200)};c.after(b)});
-document.querySelector('[data-c]').onclick=e=>{navigator.clipboard.writeText(document.getElementById('tpl').textContent);e.target.textContent='Copied';e.target.classList.add('ok')};
 const t=localStorage.getItem('vt');if(t)document.documentElement.dataset.t=t;
 document.getElementById('tg').onclick=()=>{const d=document.documentElement,n=(d.dataset.t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark'?'light':'dark';d.dataset.t=n;localStorage.setItem('vt',n)};
 </script></body></html>
