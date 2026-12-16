@@ -1,125 +1,64 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
-<title>GTM outbound: bid</title><!-- gtm-bid-v1 -->
-<style>body{margin:0;background:#f6f7f9;color:#1d2430;font:16px/1.6 -apple-system,Segoe UI,Roboto,Arial,sans-serif}
-.w{max-width:820px;margin:0 auto;padding:28px 18px 80px}h1{font-size:24px;margin:0 0 14px}h2{font-size:19px;margin:30px 0 10px}
-.c{background:#fff;border:1px solid #e3e6ec;border-radius:10px;padding:18px 20px;position:relative}
-pre{white-space:pre-wrap;font:inherit;margin:34px 0 0}
-button{position:absolute;top:12px;right:12px;background:#2f6f4e;color:#fff;border:0;border-radius:6px;padding:8px 14px;font-weight:600;cursor:pointer}</style></head>
-<body><div class="w"><h1>GTM outbound: bid</h1><h2>Cover letter (2543 characters)</h2><div class="c"><button onclick="navigator.clipboard.writeText(document.getElementById('t0').innerText).then(()=>this.textContent='Copied')">Copy</button><pre id="t0">Hi,
+<title>GTM outbound bid</title><!-- gtm-bid-v2 -->
+<style>body{margin:0;background:#fff;color:#1d2430;font:16px/1.6 -apple-system,Segoe UI,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 18px 80px}h1{font-size:24px;margin:0 0 4px}.n{margin:0 0 16px;color:#5b6576}
+section{border-top:1px solid #e3e6ec;padding:18px 0 6px;margin-top:18px}.h{display:flex;justify-content:space-between;align-items:center;gap:12px}h2{font-size:16px;margin:0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:10px 0 0}
+button{background:#2f6f4e;color:#fff;border:0;border-radius:6px;padding:8px 16px;font:600 14px/1.2 inherit;font-family:inherit;cursor:pointer;flex:none}button.all{padding:13px 26px;font-size:17px}</style></head>
+<body><main><h1>GTM outbound bid</h1><p class="n">3,021 characters in total, so it fits in one Upwork box (limit 5,000).</p>
+<button class="all" onclick="cp(this,'all')">Copy all</button><pre id="all" hidden>Hi,
 
-The shops you want to reach are missing from Apollo and ZoomInfo for a simple reason: a two-person used-appliance store, or a washer and dryer rental run from a warehouse unit, usually has no LinkedIn page, often no email on its own domain, and a basic website at best. The owner still leaves a public trail, just in other places: map listings, BBB profiles, state business filings, replies to reviews, classified ads. That is the trail I would build your list from.
+The shops you want are missing from Apollo because a two-person used-appliance store or a washer and dryer rental rarely has a LinkedIn page or a company email. The owner still leaves a trail in map listings, BBB profiles, state business filings, review replies and classified ads. That is where I would build your list.
 
-One thing up front: running cold outbound to local small businesses as an ongoing program would be new for us. I have no reply rates to show you and I won&#x27;t invent any. What my studio already builds is the hard part of your brief: finding and verifying data on businesses no database covers, and the infrastructure around it.
+For the trial you get 25 businesses with a source link beside every field, or &quot;not found&quot; where no source has it. The steps, prompts and data fields are written out so your team can run them in your own software. The sending plan, 3 emails, form pitch, weekly scorecard and Loom come with it.
 
-- Data from sources with no API. We scrape with a real Chrome browser through residential proxies, routed by our own proxy tool (country and city targeting, sticky or rotating sessions, usage charts per user).
-- Verification rules people can follow. We built a pre-qualification tool for our own sales interns: 8 required fields, 6 stop signs where any one means do not contact, and a 100-point scorecard where contact is allowed only at 90+ with 6 must-haves met.
-- Matching records nothing links. We matched a 19,842-row US federal business registry to Google Play developer records and kept 92 matches, graded High or Medium. Address-only matches at registered-agent addresses turned out to be junk, which is the same false match AI makes on small-business lists.
-- Sending setup. Our own mail panel takes a domain from nameservers to HTTPS to SPF, DKIM and DMARC records, re-checks each record&#x27;s status every 5 minutes, and adds up to 100 domains or subdomains in one go.
-- Dashboards in production. We built and run our own performance dashboards with roles, an audit log and timed refreshes. Every figure carries its date and source.
+1. WHAT WE HAVE RUN
+Cold outbound to local shops would be a new program for us, so there are no reply rates to show yet. We have already built the parts it depends on (screenshots attached):
+- Scraping with a real Chrome browser and residential proxies, managed in our own proxy tool.
+- A prospect scorecard for our sales interns: 6 stop signs, and contact only at 90 points out of 100 with every must-have met.
+- A match of 19,842 rows from a US federal registry to Google Play developers. We kept 92, graded high or medium confidence.
+- A mail panel that adds domains in bulk, writes their SPF, DKIM and DMARC records and tracks the sending status.
+- A live performance dashboard: clicks, sales and revenue per source, with user roles and an audit log.
 
-For the trial, each of the 25 rows would carry a source URL for every field, or the words &quot;not found&quot;. No guessed owner names and no invented hooks. You would get the pipeline as written steps, prompts and a data schema so your team can rebuild it inside your own software, along with the sending plan, the 3-email sequence, the form pitch, the weekly scorecard and the Loom. Moving to another city or another local niche means changing the search terms and the brand locators. The sources and checks stay the same.
+2. FINDING OWNERS AND CONTACT PATHS
+- Shops: Google Maps, Bing Maps, Yelp, BBB categories and brand dealer locators, plus Craigslist and Facebook Marketplace for the smallest rental operators. Chains and repair-only businesses come out first.
+- Owner: their own website, review replies, Facebook page, BBB profile, then the state filing. A registered agent does not count as the owner.
+- Contact: an email printed on their own site or page, then their contact form, then a phone number that matches in two places. I don&#x27;t guess emails.
+- Hook: something recent they said or did, such as a review reply, a new delivery area or a new brand in stock.
+AI reads the pages and pulls out the fields. A person checks every owner name and every hook.
 
-My answers to your four questions follow. Q2 has the full source order.
+3. SENDING SETUP, AI TOOLS, WHERE AI BREAKS
+This is how I would run it for you:
+- Separate domains for each brand, never your main one, with 2 or 3 Google Workspace or Microsoft 365 mailboxes on each. Plain text emails.
+- 14 days of warm-up, then 5 to 10 cold emails a day per mailbox, rising to 25 to 30 by week 4.
+- A mailbox pauses if hard bounces pass 2%. Every email has an opt-out and a postal address, and one opt-out list covers all your brands.
+- AI tools we use every week: Claude and Claude Code, with our own Python scrapers.
+- Where AI breaks: it invents owner names that are on no source, and it merges two shops that share a name or address. That is why every field has a source link and a person checks the names.
 
-Best regards</pre></div><h2>Q1: what you have run (1262 characters)</h2><div class="c"><button onclick="navigator.clipboard.writeText(document.getElementById('t1').innerText).then(()=>this.textContent='Copied')">Copy</button><pre id="t1">Straight answer: I don&#x27;t have a Loom of a cold-outbound system for local businesses, because we have not run that program yet. I would rather say so than relabel something else.
+4. RATE
+$50 an hour for 10 to 20 hours a week, or $2,000 a month for 10 hours a week and $3,900 a month for 20. The trial is billed at the same hourly rate.
 
-What I can show is the machinery such a program runs on, all built and operated by us.
+Best regards</pre><section><div class="h"><h2>Cover letter</h2><button onclick="cp(this,'s0')">Copy</button></div><pre id="s0">Hi,
 
-1. Screenshots I can share
-- Our performance dashboard in production: results per source and sub-source, VA / Manager / Admin roles, audit log, timed refreshes.
-- Our mail and domain panel: SPF, DKIM and DMARC status per record for each sending domain, bulk add for domains and subdomains.
+The shops you want are missing from Apollo because a two-person used-appliance store or a washer and dryer rental rarely has a LinkedIn page or a company email. The owner still leaves a trail in map listings, BBB profiles, state business filings, review replies and classified ads. That is where I would build your list.
 
-2. A Loom recorded for you
-Name any US city and I will record a 3 to 4 minute walkthrough of the prospecting pipeline running on it: the sources in order, the enrichment steps, the AI extraction and matching prompts, and the output sheet with a source URL beside every field. You would see the method on your own niche instead of a polished demo from another industry.
+For the trial you get 25 businesses with a source link beside every field, or &quot;not found&quot; where no source has it. The steps, prompts and data fields are written out so your team can run them in your own software. The sending plan, 3 emails, form pitch, weekly scorecard and Loom come with it.
 
-On metrics: what we track in production today is performance data (clicks, conversions, revenue per source, each figure with its date and source) and list-quality checks (match confidence, required fields, stop signs). Deliverability, reply rate and booked calls would be new columns for us. I describe how I would measure them in Q3.</pre></div><h2>Q2: finding owners and contact paths (3893 characters)</h2><div class="c"><button onclick="navigator.clipboard.writeText(document.getElementById('t2').innerText).then(()=>this.textContent='Copied')">Copy</button><pre id="t2">I treat it as a waterfall: each field is filled from the first source that prints it, and the source URL plus the exact snippet is saved beside the value. If no source prints it, the field says &quot;not found&quot;.
-
-STEP 1. Build the candidate list for the city and its suburbs
-- Google Maps and Bing Maps listings: searches for appliance store, used appliances, scratch and dent, appliance rental, washer dryer rental. I keep name, address, phone, website, category, review count, date of the latest review.
-- BBB category pages: used appliances, major appliance dealers, appliance rental, washer dryer rental.
-- Yelp category search.
-- Brand dealer locators (for example Speed Queen&#x27;s &quot;where to buy&quot; locator), which surface independents that sell new.
-- Classifieds and marketplaces (Craigslist, Facebook Marketplace, local classified boards) for the smallest rental operators.
-- The local chamber of commerce member directory.
-Then remove chains, big-box stores, franchise repair brands and repair-only shops, and de-duplicate on normalized phone and address, never on name alone.
-
-STEP 2. Is it still trading?
-A review or post in the last 12 months, a site that loads in a real browser, and a phone number that matches between the site and the listing.
-
-STEP 3. Owner or manager name, in this order
-1. Their own website: About, Contact, footer, privacy page, schema markup.
-2. Owner replies to Google reviews, the owner section of the Yelp page, the Facebook page&#x27;s About section and posts.
-3. BBB profile, &quot;Business Management&quot;: name, title, entity type, start date.
-4. State business entity search (Secretary of State): officers, members or organizer where that state lists them. A registered agent alone is not an owner, it is often a lawyer or a filing service.
-5. County or state assumed-name (DBA) filings and city business license lookups, where they are searchable online.
-6. Local press, such as an anniversary or opening story.
-A name counts only when the source ties the person to this business at this address. Otherwise the row says &quot;owner: not found&quot; and can still be a good row.
-
-STEP 4. Best contact path, best first
-1. An email printed on a first-party source (site, Facebook About, map listing). Checks: the domain has mail records, a mailbox check where the provider allows one, role addresses such as info@ labeled as role addresses. I do not guess email patterns for shops this size. Many use a Gmail or ISP address, where a guessed pattern is fiction.
-2. The contact form on their own site, with its URL and any &quot;no solicitation&quot; wording noted.
-3. Phone, taken from their own site or map listing, cross-checked in two places, with a line-type lookup (landline, mobile or VoIP). A number that appears only on a directory is treated as the directory&#x27;s number until proven otherwise.
-
-STEP 5. One real local hook
-A dated, checkable fact from their own channel: a review and the owner&#x27;s reply, a recent post, a service-area page, a new location, a brand they just started carrying. Illustrations of the shape only, not real businesses:
-- &quot;Your reply to a March review says you still repair everything you sell.&quot;
-- &quot;Your delivery page now lists two more suburbs.&quot;
-- &quot;Your post last week shows the new scratch-and-dent room.&quot;
-&quot;Great reviews!&quot; is not a hook.
-
-WHERE AI SITS
-- Reads each saved page and returns fields as structured data, each with the quoted snippet and URL.
-- Normalizes names, phones and addresses and decides whether two records are the same business, with a confidence grade and its reasons.
-- Classifies rental, retail, repair-only or chain.
-- Drafts the hook from a quoted fact.
-A plain string check then confirms every snippet really appears in the saved page, so the model cannot quote something that is not there.
-
-WHERE A PERSON STAYS
-Every owner name, every hook, and every row below High confidence. On a 25-row sample that means all 25 are hand-checked.</pre></div><h2>Q3: infrastructure, warm-up, AI tools, where AI breaks (4231 characters)</h2><div class="c"><button onclick="navigator.clipboard.writeText(document.getElementById('t3').innerText).then(()=>this.textContent='Copied')">Copy</button><pre id="t3">First the honest frame: the data and domain tooling below is what we use every week. The cold-sending rules are how I would run your program. I have not run them on a cold campaign yet, so I would treat the first city as a calibration run.
-
-INFRASTRUCTURE
-- Separate sending domains close to each brand name, never the main domain, each redirecting to the main site. Two or three mailboxes per domain.
-- SPF, DKIM and DMARC on every domain. DMARC starts in report-only mode, then tightens once the reports are clean. Our own panel writes these records, re-checks each one every 5 minutes and handles domains in bulk.
-- Real mailboxes (Google Workspace or Microsoft 365) or your own sending software for the cold emails. Transactional email APIs generally do not allow cold outreach, so I would not send through one.
-- Plain text only. No open-tracking pixel and no links in the first email.
-
-WARM-UP RULES
-- At least 14 days of warm-up before any cold email leaves a new mailbox.
-- Cold volume starts at 5 to 10 a day per mailbox and rises a few a day to a cap of about 25 to 30 by week 4. Warm-up traffic keeps running alongside.
-- With 25 to 100 real businesses per city, list size is the limit, not sending capacity. There is no reason to push volume.
-
-GUARDRAILS
-- Every address verified before it enters a sequence.
-- Hard bounces above 2% pause that mailbox and send the list segment back for re-checking.
-- Spam complaints kept under 0.1%. Google&#x27;s published ceiling is 0.3%.
-- A plain opt-out line and a postal address in every email (CAN-SPAM). Any opt-out goes on one suppression list shared by all brands the same day.
-- Contact forms sent by a person or throttled per site. Forms that say &quot;no solicitations&quot; are skipped.
-- Phone is manual dialing only. Line type is checked first, with no automated texts or recorded calls to mobiles (TCPA).
-
-REPLY HANDLING
-Each reply is sorted into interested, not now, wrong person, not interested, opt-out, auto-reply or bounce. AI drafts the answer and a person sends it. Opt-out and wrong-person replies update the suppression list and the source row straight away. Interested replies become a booked-call task in your CRM the same working day.
-
-WEEKLY SCORECARD, PER MARKET
-- List quality: rows found, rows passing checks, share with owner name, share with verified email / form / phone only, share of fields marked &quot;not found&quot;.
-- Deliverability: sent, hard bounces, complaints, mailbox health.
-- Results: replies by type, positive reply rate, booked calls, calls held.
-- Alerts: bounce or complaint threshold crossed, a city with fewer than 25 valid rows, any reply unanswered after one working day.
-
-AI TOOLS WE USE EVERY WEEK
-- Claude, mostly as Claude Code agents: extraction, matching, classification, drafting, and a second agent checking the first one&#x27;s output.
-- Our own Python pipelines.
-- Real-browser (headful Chrome) scrapers through residential proxies, for sites that block datacenter traffic.
-The pipeline is our own code, so it ports into your software as steps, prompts and a schema.
-
-WHERE AI STILL BREAKS ON SMALL LOCAL BUSINESS LISTS
-1. It fills gaps. Ask for an owner and you get a plausible name that is on no source. The same goes for reviews and claims. Fix: every field carries its source URL and snippet, or says &quot;not found&quot;.
-2. Wrong-entity matches. A model will merge two businesses because they share a name or an address. In our 19,842-row registry matching job, matches made on a registered-agent address alone were junk.
-3. Whose phone number is it? A number printed on a listing belongs to whoever owns the listing, which is not always the business.
-4. Line type. We once took a +31 85 number for a mobile. It was a VoIP landline number. Nothing gets labeled mobile or WhatsApp without a lookup.
-5. Registry-style lookups that sound certain and are wrong. Our &quot;is this domain free&quot; checks by whois gave false answers. I confirm at the source of record.
-6. Chains slipping into a &quot;local independent&quot; list. Rental-chain branches fill directory category pages, so chains are filtered out before anything else.
-7. Generic hooks. Left alone, a model compliments &quot;your great reviews&quot;. A hook has to quote something dated that the owner would recognize.</pre></div><h2>Q4: rate (223 characters)</h2><div class="c"><button onclick="navigator.clipboard.writeText(document.getElementById('t4').innerText).then(()=>this.textContent='Copied')">Copy</button><pre id="t4">$50 per hour for 10 to 20 hours a week across your brands.
-
-If you prefer a monthly figure: $2,000 a month for 10 hours a week, or $3,900 a month for 20 hours a week.
-
-The paid trial would be billed at the same hourly rate.</pre></div></div></body></html>
+Best regards</pre></section><section><div class="h"><h2>1. WHAT WE HAVE RUN</h2><button onclick="cp(this,'s1')">Copy</button></div><pre id="s1">Cold outbound to local shops would be a new program for us, so there are no reply rates to show yet. We have already built the parts it depends on (screenshots attached):
+- Scraping with a real Chrome browser and residential proxies, managed in our own proxy tool.
+- A prospect scorecard for our sales interns: 6 stop signs, and contact only at 90 points out of 100 with every must-have met.
+- A match of 19,842 rows from a US federal registry to Google Play developers. We kept 92, graded high or medium confidence.
+- A mail panel that adds domains in bulk, writes their SPF, DKIM and DMARC records and tracks the sending status.
+- A live performance dashboard: clicks, sales and revenue per source, with user roles and an audit log.</pre></section><section><div class="h"><h2>2. FINDING OWNERS AND CONTACT PATHS</h2><button onclick="cp(this,'s2')">Copy</button></div><pre id="s2">- Shops: Google Maps, Bing Maps, Yelp, BBB categories and brand dealer locators, plus Craigslist and Facebook Marketplace for the smallest rental operators. Chains and repair-only businesses come out first.
+- Owner: their own website, review replies, Facebook page, BBB profile, then the state filing. A registered agent does not count as the owner.
+- Contact: an email printed on their own site or page, then their contact form, then a phone number that matches in two places. I don&#x27;t guess emails.
+- Hook: something recent they said or did, such as a review reply, a new delivery area or a new brand in stock.
+AI reads the pages and pulls out the fields. A person checks every owner name and every hook.</pre></section><section><div class="h"><h2>3. SENDING SETUP, AI TOOLS, WHERE AI BREAKS</h2><button onclick="cp(this,'s3')">Copy</button></div><pre id="s3">This is how I would run it for you:
+- Separate domains for each brand, never your main one, with 2 or 3 Google Workspace or Microsoft 365 mailboxes on each. Plain text emails.
+- 14 days of warm-up, then 5 to 10 cold emails a day per mailbox, rising to 25 to 30 by week 4.
+- A mailbox pauses if hard bounces pass 2%. Every email has an opt-out and a postal address, and one opt-out list covers all your brands.
+- AI tools we use every week: Claude and Claude Code, with our own Python scrapers.
+- Where AI breaks: it invents owner names that are on no source, and it merges two shops that share a name or address. That is why every field has a source link and a person checks the names.</pre></section><section><div class="h"><h2>4. RATE</h2><button onclick="cp(this,'s4')">Copy</button></div><pre id="s4">$50 an hour for 10 to 20 hours a week, or $2,000 a month for 10 hours a week and $3,900 a month for 20. The trial is billed at the same hourly rate.</pre></section></main>
+<script>function cp(b,id){const s=document.getElementById(id).textContent,o=b.textContent,ok=()=>{b.textContent='Copied';setTimeout(()=>b.textContent=o,1500)},
+fb=()=>{const a=document.createElement('textarea');a.value=s;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()};
+navigator.clipboard&&window.isSecureContext?navigator.clipboard.writeText(s).then(ok,fb):fb()}</script></body></html>
