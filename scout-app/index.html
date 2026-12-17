@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><title>Sign in</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230d5c63'/><circle cx='28' cy='28' r='13' fill='none' stroke='white' stroke-width='6'/><path d='M37 37l12 12' stroke='white' stroke-width='7' stroke-linecap='round'/></svg>">
+<style>:root{--bg:#f4f5f7;--card:#fff;--fg:#16181d;--mut:#5b6270;--line:#dfe3ea;--acc:#0d5c63}
+:root[data-t=dark]{--bg:#0f1216;--card:#171b21;--fg:#e8eaee;--mut:#9aa3b2;--line:#2a313b;--acc:#1f8a93}
+body{margin:0;font:16px/1.55 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+#gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+#gate form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px;width:100%;max-width:360px;box-shadow:0 10px 30px rgba(0,0,0,.07)}
+#gate h1{font-size:21px;margin:0 0 4px}#gate p{margin:0 0 18px;color:var(--mut);font-size:14px}
+#gate label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
+#gate input{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+#gate button{margin-top:18px;width:100%;padding:12px;font-size:16px;font-weight:600;border:0;border-radius:8px;background:var(--acc);color:#fff;cursor:pointer}
+#gate button:disabled{opacity:.6}#err{color:#d92d20;font-size:14px;min-height:20px;margin-top:10px}
+#bar{position:fixed;top:10px;right:10px;z-index:9;display:flex;gap:8px}#bar button{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer}</style></head><body>
+<div id="bar"><button id="theme" type="button">Dark / light</button></div>
+<div id="gate"><form id="f" autocomplete="on"><h1>Sign in</h1><p>Private download.</p>
+<label for="u">Username</label><input id="u" name="username" autocomplete="username" required>
+<label for="pw">Password</label><input id="pw" name="password" type="password" autocomplete="current-password" required>
+<button id="b">Sign in</button><div id="err"></div></form></div>
+<div id="app" hidden></div>
+<script>
+const SALT="en948a4BPnBB8PFTg3Z+vw==",IT=600000;let FILES={};const u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const R=document.documentElement;R.dataset.t=localStorage.getItem('t')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+document.getElementById('theme').onclick=()=>{R.dataset.t=R.dataset.t==='dark'?'light':'dark';localStorage.setItem('t',R.dataset.t)};
+async function derive(secret){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(secret),'PBKDF2',false,['deriveKey']);
+return crypto.subtle.deriveKey({name:'PBKDF2',salt:u8(SALT),iterations:IT,hash:'SHA-256'},k,{name:'AES-GCM',length:256},true,['decrypt']);}
+async function dec(key,name){const r=await fetch(name,{cache:'no-store'});if(!r.ok)throw new Error(name+' '+r.status);const b=new Uint8Array(await r.arrayBuffer());
+return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:new TextEncoder().encode(name)},key,b.slice(12));}
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function start(key){const html=new TextDecoder().decode(await dec(key,'p.bin'));
+const a=document.getElementById('app');a.innerHTML=html;a.hidden=false;FILES=JSON.parse(a.querySelector('#meta').textContent);document.getElementById('gate').remove();document.title='Scout — download';
+const o=document.createElement('button');o.textContent='Sign out';o.onclick=()=>{sessionStorage.removeItem('ck');location.reload()};document.getElementById('bar').appendChild(o);
+a.querySelectorAll('[data-get]').forEach(btn=>btn.addEventListener('click',async()=>{const f=FILES[btn.dataset.get],st=document.getElementById('st'),t=btn.textContent;
+btn.disabled=true;try{const out=[];for(let i=0;i<f.parts.length;i++){st.textContent='Downloading part '+(i+1)+' of '+f.parts.length+'…';out.push(new Uint8Array(await dec(key,f.parts[i])));}
+const blob=new Blob(out,{type:'application/octet-stream'});st.textContent='Checking…';
+const h=hex(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer()));if(h!==f.sha)throw new Error('the file does not match its SHA-256');
+const url=URL.createObjectURL(blob);const d=document.createElement('a');d.href=url;d.download=f.name;document.body.appendChild(d);d.click();d.remove();
+setTimeout(()=>URL.revokeObjectURL(url),120000);st.textContent='Saved: '+f.name+' (SHA-256 checked).';}
+catch(x){st.textContent='Download failed: '+x.message+'. Reload the page and try again.';}finally{btn.disabled=false;btn.textContent=t;}}));}
+document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const b=document.getElementById('b'),er=document.getElementById('err');
+b.disabled=true;er.textContent='';try{const key=await derive(document.getElementById('u').value.trim()+':'+document.getElementById('pw').value);
+await start(key);sessionStorage.setItem('ck',JSON.stringify(await crypto.subtle.exportKey('jwk',key)));}
+catch(x){er.textContent='Wrong username or password';b.disabled=false;}});
+(async()=>{const s=sessionStorage.getItem('ck');if(!s)return;try{const key=await crypto.subtle.importKey('jwk',JSON.parse(s),{name:'AES-GCM'},false,['decrypt']);await start(key);}catch(x){sessionStorage.removeItem('ck');}})();
+</script></body></html>
