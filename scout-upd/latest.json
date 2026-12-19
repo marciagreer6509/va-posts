@@ -1,0 +1,10 @@
+{
+ "version": "1.1.1",
+ "file": "Scout-Setup-1.1.1.exe",
+ "size": 21316588,
+ "sha256": "8aaebb8796e06c29bfeb878eec1ebe996fcc4e233c70be09472acc3f0a5682c1",
+ "notes": [
+  "Updates now arrive by themselves, with a Windows notification"
+ ],
+ "at": 1797724738
+}
