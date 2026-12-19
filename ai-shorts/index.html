@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="googlebot" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0b0d">
+<title>AI Shorts</title>
+<!-- ai-shorts-a8eb8a2609 -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e5484d'/%3E%3Cpath d='M24 18v28l22-14z' fill='%23fff'/%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem('ais-theme');if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+<style>
+:root{--bg:#0b0b0d;--card:#141418;--ink:#ececf1;--mute:#9a9aa6;--line:#24242b;--acc:#e5484d}
+:root[data-theme=light]{--bg:#f6f6f4;--card:#fff;--ink:#16161a;--mute:#62626c;--line:#e2e2de;--acc:#c62a2f}
+*{box-sizing:border-box}
+html{color-scheme:dark}:root[data-theme=light]{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding:12px 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:19px;letter-spacing:.02em}
+header h1 span{color:var(--acc)}
+#theme{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
+ padding:7px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:36px}
+#theme:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+main{max-width:520px;margin:0 auto;padding:18px 14px 64px}
+.film{margin:0 0 40px}
+.frame{background:#000;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+video{display:block;width:100%;height:auto;max-height:82vh;aspect-ratio:9/16;object-fit:contain;background:#000;margin:0 auto}
+.film h2{font-size:22px;margin:14px 2px 2px;line-height:1.25}
+.meta{margin:0 2px;color:var(--mute);font-size:14px}
+.desc{margin:6px 2px 0}
+.empty{color:var(--mute);text-align:center;padding:60px 0}
+@media(min-width:900px){main{max-width:560px;padding-top:28px}}
+</style></head><body>
+<header><h1><span>&#9654;</span> AI Shorts</h1><button id="theme" type="button">Light</button></header>
+<main>
+<article class="film" id="hz01">
+  <div class="frame"><video controls playsinline preload="metadata" poster="media/hz01.jpg" width="1080" height="1920">
+    <source src="media/hz01.mp4" type="video/mp4"></video></div>
+  <h2>3 a.m. Laundromat</h2>
+  <p class="meta">19 Dec 2026 · 0:30</p>
+  <p class="desc">30-second horror short: a dryer starts spinning on its own...</p>
+</article>
+</main>
+<script>(function(){var b=document.getElementById('theme'),r=document.documentElement;
+function lab(){var l=r.getAttribute('data-theme')==='light';b.textContent=l?'Dark':'Light';b.setAttribute('aria-label',l?'Switch to dark mode':'Switch to light mode')}
+lab();b.addEventListener('click',function(){var n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('ais-theme',n)}catch(e){}lab()});
+var vs=document.querySelectorAll('video');vs.forEach(function(v){v.addEventListener('play',function(){vs.forEach(function(o){if(o!==v)o.pause()})})})})();</script>
+</body></html>
