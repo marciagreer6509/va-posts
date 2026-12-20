@@ -1,10 +1,11 @@
 {
- "version": "1.1.1",
- "file": "Scout-Setup-1.1.1.exe",
- "size": 21316588,
- "sha256": "8aaebb8796e06c29bfeb878eec1ebe996fcc4e233c70be09472acc3f0a5682c1",
+ "version": "1.1.2",
+ "file": "Scout-Setup-1.1.2.exe",
+ "size": 21324309,
+ "sha256": "190f85677d157232e4ffce7ffe66af9f7be7a9071f4e9330b6676f44f6de5af5",
  "notes": [
-  "Updates now arrive by themselves, with a Windows notification"
+  "Updates arrive by themselves with a Windows notification",
+  "Timed screenshots retry once during redirects"
  ],
- "at": 1797724738
+ "at": 1797728666
 }
