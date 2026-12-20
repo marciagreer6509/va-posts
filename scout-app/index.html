@@ -19,7 +19,7 @@ body{margin:0;font:16px/1.55 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;ba
 <button id="b">Sign in</button><div id="err"></div></form></div>
 <div id="app" hidden></div>
 <script>
-const SALT="EFm1hTjpIUZjgQbP+Y0u1g==",IT=600000;let FILES={};const u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const SALT="F02fybeIQ5AlmhNCMvjVrQ==",IT=600000;let FILES={};const u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const R=document.documentElement;R.dataset.t=localStorage.getItem('t')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
 document.getElementById('theme').onclick=()=>{R.dataset.t=R.dataset.t==='dark'?'light':'dark';localStorage.setItem('t',R.dataset.t)};
 async function derive(secret){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(secret),'PBKDF2',false,['deriveKey']);
