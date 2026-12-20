@@ -1,0 +1,45 @@
+Hi Astra. We need a second opinion before we post anything. Please do DEEP RESEARCH, 100% current (December 2026), with sources, and answer every question at the end decisively. This is definitely needed: we have a cartoon that looks good, but no plan for where to post it, which length to use, or how to turn it into a series people binge and subscribe to.
+
+== 1. WHAT WE MADE ==
+Show name (working title): CRUMB RUN
+Logline: every night at midnight the kitchen turns into a video-game level. CRUST (a slice of toast in a butter-cube helmet) and YOLKO (a tiny electric-blue egg whose only power is a sneeze that shoots out one random object, never the one they need) speed-run from the toaster to the cookie jar before GULP (a hungry purple robot vacuum, not evil, just hungry) slurps them up. Get slurped = respawn out of the toaster. Big chunky game words slam on screen (BOSS, RUN!, RESPAWN, LEGENDARY, LEVEL CLEAR), nonstop chiptune marching-band music, almost no dialogue except shouted catchphrases (BUTTER SPEED!, HIGH FIVE!), so it works in any country without dubbing. Audience we had in mind: Gen Alpha / kids + young adults who like game humour, worldwide, phone-first, vertical 9:16.
+
+Episode 1 "The Floor Is Crumbs" = 12 clips of 15 seconds joined, ~3 minutes. Story of v4: Crust only cares about his solo win and keeps ignoring Yolko's high-five; at the end he gives up the solo win and they do a real HIGH FIVE.
+
+== 2. THE VIDEOS (please watch them) ==
+- Episode 1 v4, 2:59.7, THE LATEST (Bob enjoyed this one): https://marciagreer6509.github.io/va-posts/ai-shorts/media/crep1v4.mp4
+- Episode 1 v1, 3:01, the first version (Bob: "really nice", but no real story): https://marciagreer6509.github.io/va-posts/ai-shorts/media/crep1.mp4
+- 15-second teaser "Loot Drop Roulette": https://marciagreer6509.github.io/va-posts/ai-shorts/media/cr-sa01.mp4
+- Episode 1 v2, 3:01 (REJECTED: characters too small, no big words): https://marciagreer6509.github.io/va-posts/ai-shorts/media/crep1v2.mp4
+- Two other test shorts (not CRUMB RUN), 30 s each: 3 a.m. Laundromat horror https://marciagreer6509.github.io/va-posts/ai-shorts/media/hz01.mp4 and Goose Patrol fake 80s TV intro https://marciagreer6509.github.io/va-posts/ai-shorts/media/tv01.mp4
+- All of them on one page: https://marciagreer6509.github.io/va-posts/ai-shorts/
+- Frame sheets (v1 vs v2) and every v2 prompt: https://marciagreer6509.github.io/va-posts/gpt-story-brief-2/
+
+What went wrong along the way: v2 and v3 (rewritten as calm, story-first, no music, no on-screen words) were dull. What works: v1's look, close camera, the big game words, and the nonstop hype music. v4 = v1's look + the high-five story + director angles.
+
+== 3. HOW WE MAKE IT (our real limits) ==
+- Made on our own PC: one RTX 5090 running the MiniMax H3 video model. Cost per episode = electricity only, $0 per clip.
+- One clip = 15 seconds max. One 3-minute episode = 12 clips, about 7 minutes of render per clip = about 90 minutes of GPU per episode, plus checking and 1-3 re-renders of bad clips. So realistically 1 episode per day is possible, more if nothing else uses the PC.
+- Each clip is written as one "level beat" ending on a chime, so every 15-second clip can also stand alone.
+- Weak points: characters can change look between clips if the prompt drifts (fixed by pasting the same character paragraph word for word), the model sometimes invents garbled text, shots run ~3 seconds late, wide shots make the cast tiny. We fix these by re-rendering single clips.
+- Our 15-second clips on their own feel unfinished (a beat, not a story). That is the core problem below.
+
+== 4. WHAT WE LEARNED FROM REDDIT (top posts of the week/month, 12 AI-video subreddits, 777 posts) ==
+Full list: https://marciagreer6509.github.io/va-posts/reddit-trends/
+- r/aivideo top 51: Seedance 27, MiniMax H3 10, Kling 9. Formats: comedy/parody 15, short film 13, "what if" 9, fake TV show 7.
+- "when the boss drops terrible loot" (game humour, TV-show flair) 1,188 upvotes, 171 comments = the joke CRUMB RUN's loot drop is built on.
+- "There is no longer an Outside" (H3 micro-horror) 1,335; fake 80s TV intro (Real Ghostbusters live-action) 1,020; "when an NPC grants you three wishes" 856; "Mochi vs the subway turnstile, a 3-minute animated short" (Kling) posted as a full short.
+- People on r/SoraAi post numbered episodes (#ep226, #ep230...) daily; a post asking "has anyone made an actual series?" shows the series gap.
+- Our Reddit account is only for warming up (karma). We will NOT post CRUMB RUN on Reddit; the show stays fresh for the channel.
+
+== 5. QUESTIONS FOR YOU (answer every one, decisively) ==
+1. Is a 3-minute episode the right thing to make? Or 15-second clips, 30-60 s, 90 s, or long-form (8-12 min compilations)? Give the best length PER PLATFORM with current rules and limits (YouTube Shorts length limit and how >60 s Shorts are treated, Content ID on longer Shorts, TikTok, Instagram Reels, Facebook Reels).
+2. Our 15-second clips feel unfinished alone. How do we build a real SERIES so viewers get the next episode recommended in order and subscribe? Concrete mechanics per platform: YouTube playlists / "Part 1, 2, 3" / related-video link on Shorts / pinned comment / end screens; TikTok Series and playlists; Reels/Facebook series features. What actually makes a viewer binge episode after episode?
+3. WHERE do we start posting? One platform first or all at once? Which first and why. Same video everywhere or cut differently per platform?
+4. "Made for kids": if we target Gen Alpha, must we mark it Made for Kids on YouTube? What does that change (comments, notifications, Shorts feed reach, ads/revenue)? Should we aim the show at teens/young adults instead to avoid that? Same question for TikTok / Meta age rules.
+5. Is "CRUMB RUN" a good show/channel name (clashes, searchability)? If not, 5 better names. Also: channel name, handle, description, banner idea, thumbnail + title style.
+6. How do we keep it going? Release schedule that fits our ~90 GPU-minutes per episode; how many episodes to have ready BEFORE launch; how to cut each 3-min episode into Shorts (which beats, how many); a plan for the next 10 episode ideas (same engine: new room, new object boss, one useless loot drop per beat, respawn, catchphrase).
+7. Monetisation path per platform for a channel like this (YouTube Partner Program Shorts vs long-form, TikTok Creator Rewards needs >1 min, Facebook) and whether AI-made animation is allowed/limited/labelled there today (December 2026 rules).
+8. The first 30 days: a day-by-day (or week-by-week) posting plan, what numbers to watch (retention, swipe-away, subscribers per view) and the exact point where we change the format.
+
+Please answer as a YouTube/TikTok kids-animation channel strategist: decisive, current, with sources, and end with ONE recommended plan (not options). Point out anything on this page you think is wrong.
