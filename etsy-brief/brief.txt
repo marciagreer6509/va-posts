@@ -658,9 +658,9 @@ You said | Our check | Result |
 Excel files are not on Etsy's list of supported files | Right. The list (https://help.etsy.com/hc/en-us/articles/115015628347) has .zip and .pdf, not .xlsx. Etsy's system did accept our .xlsx uploads, but no buyer has downloaded one yet. | Agree: ZIP + PDF is safer | 
 Your 3 ZIP files are unchanged copies | All 12 Excel files inside are byte-for-byte the same as ours. | Confirmed | 
 Paid files are publicly reachable | True. The owner has to approve taking them down. | Agree | 
-India: 5% + ₹25 processing, 0.05% operating fee, GSTIN and Payoneer needed | Confirmed (https://help.etsy.com/hc/en-us/articles/6742925359255). Buyers in India cannot buy from the shop. With a GSTIN on file, Etsy also withholds 0.5% + 0.1% tax (https://help.etsy.com/hc/en-us/articles/11817502933783), which can be claimed back. | Confirmed | 
-Share & Save pays 6.5% until 4 Jan 2027, then 4% | Confirmed (https://help.etsy.com/hc/en-us/articles/16981332744087) | Confirmed | 
-Marketplace Insights gives 15 free searches a week | Confirmed (https://help.etsy.com/hc/en-us/articles/35122361353239). The owner has to run them, because it needs the shop login. | Confirmed; not used yet | 
+India: 5% + ₹25 processing, 0.05% operating fee, GSTIN and Payoneer needed | Etsy says the same (https://help.etsy.com/hc/en-us/articles/6742925359255). Buyers in India cannot buy from the shop. With a GSTIN on file, Etsy also withholds 0.5% + 0.1% tax (https://help.etsy.com/hc/en-us/articles/11817502933783), which can be claimed back. | Confirmed | 
+Share & Save pays 6.5% until 4 Jan 2027, then 4% | Etsy says the same (https://help.etsy.com/hc/en-us/articles/16981332744087) | Confirmed | 
+Marketplace Insights gives 15 free searches a week | Etsy says the same (https://help.etsy.com/hc/en-us/articles/35122361353239). The owner has to run them, because it needs the shop login. | Confirmed; not used yet | 
 SVGCUTTABLES has 3,351 listings | Etsy's data feed says 2,927 active today. | Differs; the reel's 83 is wrong either way | 
 Views are not sales, and looking only at winners misleads | Right for the reel check. Our 3 Dec study did count dated reviews, 1,732 finance listings with under 10 views, and new shops with no sales. | Partly agree | 
 "Salon dashboard" can hide demand under other names | Fair. We only searched that wording. | Open question | 
