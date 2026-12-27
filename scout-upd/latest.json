@@ -1,11 +1,11 @@
 {
- "version": "1.2.0",
- "file": "Scout-Setup-1.2.0.exe",
- "size": 23568833,
- "sha256": "6a60eb93de01dcd118f9715b53fc2508985bcd99de33ad80aa0566db059c757a",
+ "version": "1.2.1",
+ "file": "Scout-Setup-1.2.1.exe",
+ "size": 23575532,
+ "sha256": "713b73f08b237cb2f7f2934d1b38d8f16b36b536400b6cf455caed5972ffea59",
  "notes": [
-  "Qwen inside Scout: type a task in plain words and Qwen does it",
-  "Qwen can open browsers, search, read advertisers, click ads, follow redirects, take screenshots and put the links in Notepad"
+  "Qwen uses the model AIS is serving right now and switches by itself",
+  "PC RAM in the top bar moves every second, with a 2-minute line"
  ],
- "at": 1798334235
+ "at": 1798340224
 }
