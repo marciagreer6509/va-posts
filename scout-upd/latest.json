@@ -1,11 +1,11 @@
 {
- "version": "1.1.2",
- "file": "Scout-Setup-1.1.2.exe",
- "size": 21324309,
- "sha256": "190f85677d157232e4ffce7ffe66af9f7be7a9071f4e9330b6676f44f6de5af5",
+ "version": "1.2.0",
+ "file": "Scout-Setup-1.2.0.exe",
+ "size": 23568833,
+ "sha256": "6a60eb93de01dcd118f9715b53fc2508985bcd99de33ad80aa0566db059c757a",
  "notes": [
-  "Updates arrive by themselves with a Windows notification",
-  "Timed screenshots retry once during redirects"
+  "Qwen inside Scout: type a task in plain words and Qwen does it",
+  "Qwen can open browsers, search, read advertisers, click ads, follow redirects, take screenshots and put the links in Notepad"
  ],
- "at": 1797728666
+ "at": 1798334235
 }
