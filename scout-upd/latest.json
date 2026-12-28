@@ -1,16 +1,13 @@
 {
- "version": "1.4.0",
- "file": "Scout-Setup-1.4.0.exe",
- "size": 24877168,
- "sha256": "d81e9b318f776194b2d59dd588b845e671019226aee1f3842bc17b5245ac9492",
+ "version": "1.4.1",
+ "file": "Scout-Setup-1.4.1.exe",
+ "size": 24880648,
+ "sha256": "94a030f98c7a8cc78fe4d88d9917b9e1e32033323983fa796cfd537a8433f910",
  "notes": [
-  "Qwen can change Scout itself; every change has a switch in Settings",
-  "Updates show in the running Scout: Install now or Later",
-  "Qwen decides and goes on by itself, also after a break or an update",
-  "Sliders move smoothly and every switch can be moved",
-  "20 windows stand in a grid",
-  "Captcha: each new IP is checked first, then another device takes over",
+  "Captcha feature is back: Scout clicks the I'm not a robot box by itself",
+  "Updates: nothing is downloaded before you press Update now",
+  "Updates ask once, in the bar at the top; the pop-up is gone",
   "Built without a test run"
  ],
- "at": 1798417074
+ "at": 1798418962
 }
