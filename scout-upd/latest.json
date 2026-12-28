@@ -1,13 +1,14 @@
 {
- "version": "1.4.2",
- "file": "Scout-Setup-1.4.2.exe",
- "size": 24890716,
- "sha256": "351cca53573589d66284998aaae0dcc952fd970f1a12001f95772e5a1300c8a3",
+ "version": "1.4.3",
+ "file": "Scout-Setup-1.4.3.exe",
+ "size": 24932530,
+ "sha256": "52aca3ad00ce275e253af9cf50da1ab7cf517728f1e56ae29f2934fcd5833e61",
  "notes": [
-  "The IP of a window is checked before each Google search. If it moves between homes, Scout takes another one",
-  "After a new IP the search is typed again. Old block pages are not opened any more",
-  "Scout types the words again when Google's start page loses them",
-  "Qwen's changes to Scout: a good one is not switched off by mistake any more"
+  "No window waits for another: each one searches as soon as it is open",
+  "Stop is a hard stop: nothing goes on in the windows afterwards",
+  "Qwen looks at Google's captcha pictures and Scout clicks its answers",
+  "Pages open zoomed out (75%, small windows 67%), you see more of them. Settings has the size",
+  "Less text goes to Qwen with every question"
  ],
- "at": 1798427879
+ "at": 1798473855
 }
