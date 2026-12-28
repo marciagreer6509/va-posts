@@ -1,13 +1,13 @@
 {
- "version": "1.4.1",
- "file": "Scout-Setup-1.4.1.exe",
- "size": 24880648,
- "sha256": "94a030f98c7a8cc78fe4d88d9917b9e1e32033323983fa796cfd537a8433f910",
+ "version": "1.4.2",
+ "file": "Scout-Setup-1.4.2.exe",
+ "size": 24890716,
+ "sha256": "351cca53573589d66284998aaae0dcc952fd970f1a12001f95772e5a1300c8a3",
  "notes": [
-  "Captcha feature is back: Scout clicks the I'm not a robot box by itself",
-  "Updates: nothing is downloaded before you press Update now",
-  "Updates ask once, in the bar at the top; the pop-up is gone",
-  "Built without a test run"
+  "The IP of a window is checked before each Google search. If it moves between homes, Scout takes another one",
+  "After a new IP the search is typed again. Old block pages are not opened any more",
+  "Scout types the words again when Google's start page loses them",
+  "Qwen's changes to Scout: a good one is not switched off by mistake any more"
  ],
- "at": 1798418962
+ "at": 1798427879
 }
