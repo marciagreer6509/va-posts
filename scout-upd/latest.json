@@ -1,15 +1,16 @@
 {
- "version": "1.3.0",
- "file": "Scout-Setup-1.3.0.exe",
- "size": 24470532,
- "sha256": "c26b9ddd8666bfa8e913750f766d0a2f6001fe24f9cc539e260ff23443517d4f",
+ "version": "1.4.0",
+ "file": "Scout-Setup-1.4.0.exe",
+ "size": 24877168,
+ "sha256": "d81e9b318f776194b2d59dd588b845e671019226aee1f3842bc17b5245ac9492",
  "notes": [
-  "Qwen chat: add pictures and files with the paper clip, Ctrl+V or by dragging them in",
-  "Browser windows open side by side; the Tile button puts all of them in order again",
-  "Google: Scout checks an IP first, swaps refused ones, and lets searches start one after the other",
-  "Qwen: a program that hangs no longer blocks the chat, and the chat repairs itself after a broken change",
-  "Mac windows: parts of other sites (captcha boxes, ads, videos) have their right size again",
-  "Stop in Hunt answers only when the last window is really closed"
+  "Qwen can change Scout itself; every change has a switch in Settings",
+  "Updates show in the running Scout: Install now or Later",
+  "Qwen decides and goes on by itself, also after a break or an update",
+  "Sliders move smoothly and every switch can be moved",
+  "20 windows stand in a grid",
+  "Captcha: each new IP is checked first, then another device takes over",
+  "Built without a test run"
  ],
- "at": 1798410178
+ "at": 1798417074
 }
