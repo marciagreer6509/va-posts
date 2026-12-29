@@ -1,14 +1,14 @@
 {
- "version": "1.5.0",
- "file": "Scout-Setup-1.5.0.exe",
- "size": 24715463,
- "sha256": "48b9b2ad2b7073e22c3ecaac5e768177fde1f0408c209302385cb1065ebb6870",
+ "version": "1.5.1",
+ "file": "Scout-Setup-1.5.1.exe",
+ "size": 24724469,
+ "sha256": "4b907ac0e6d7666d797022b3b0cc1085220b531fa58288ad65d1089e64b319dc",
  "notes": [
-  "Profiles: kept windows come back with their logins, tabs, device and place",
-  "Bin and older versions, backup and restore in one file",
-  "Cookies in and out, many windows from one table, your own proxies from any country",
-  "Pages see a normal screen size, matching graphics card, memory and processor",
-  "An ad click no longer gets lost when the PC is busy"
+  "Ad guard is off by default, one button switches it for all open windows",
+  "Windows go back into their place after a captcha, no overlapping",
+  "Smaller text when many windows are open",
+  "New captcha choice: Follow Qwen",
+  "A new Qwen chat shows your own latest tasks as boxes"
  ],
- "at": 1798502391
+ "at": 1798510122
 }
