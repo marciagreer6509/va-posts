@@ -1,12 +1,14 @@
 {
- "version": "1.5.3",
- "file": "Scout-Setup-1.5.3.exe",
- "size": 24751114,
- "sha256": "d539df8c31a913b07ef29bb4df8f5c17664d7fa83b6248191d47d8cacfdfea6d",
+ "version": "1.5.4",
+ "file": "Scout-Setup-1.5.4.exe",
+ "size": 24752781,
+ "sha256": "f160d8c97bf91bae345be6fd0b79479d008e904df751dbfb71158cab0e018e56",
  "notes": [
-  "Long chats keep going \u2014 Scout sums up the older part instead of making you start a new chat",
-  "Qwen stays calm on Google captchas and reads the picture squares right",
-  "Every window shows its own Chrome version now, not the same one on all of them"
+  "Scout no longer takes the mouse or the focus away from the program you are in, such as Task Manager",
+  "Every window shows your real Chrome version again",
+  "A window you close stays closed",
+  "A window you resize keeps your size",
+  "Ctrl + and Ctrl - zoom work again, and Android windows get past Google's cookie page"
  ],
- "at": 1798576236
+ "at": 1798584803
 }
