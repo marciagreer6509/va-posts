@@ -1,14 +1,11 @@
 {
- "version": "1.5.1",
- "file": "Scout-Setup-1.5.1.exe",
- "size": 24724469,
- "sha256": "4b907ac0e6d7666d797022b3b0cc1085220b531fa58288ad65d1089e64b319dc",
+ "version": "1.5.2",
+ "file": "Scout-Setup-1.5.2.exe",
+ "size": 24736046,
+ "sha256": "c8d5c2fd27697292d4d0bb8b158ad9202925ab3a2808341624fdaf627d01f9d1",
  "notes": [
-  "Ad guard is off by default, one button switches it for all open windows",
-  "Windows go back into their place after a captcha, no overlapping",
-  "Smaller text when many windows are open",
-  "New captcha choice: Follow Qwen",
-  "A new Qwen chat shows your own latest tasks as boxes"
+  "Update goes straight to installing \u2014 no extra 'Install now' step",
+  "Adds a private link to Superbot (stays off until you switch it on)"
  ],
- "at": 1798510122
+ "at": 1798569915
 }
