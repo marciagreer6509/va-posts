@@ -1,14 +1,14 @@
 {
- "version": "1.4.3",
- "file": "Scout-Setup-1.4.3.exe",
- "size": 24932530,
- "sha256": "52aca3ad00ce275e253af9cf50da1ab7cf517728f1e56ae29f2934fcd5833e61",
+ "version": "1.5.0",
+ "file": "Scout-Setup-1.5.0.exe",
+ "size": 24715463,
+ "sha256": "48b9b2ad2b7073e22c3ecaac5e768177fde1f0408c209302385cb1065ebb6870",
  "notes": [
-  "No window waits for another: each one searches as soon as it is open",
-  "Stop is a hard stop: nothing goes on in the windows afterwards",
-  "Qwen looks at Google's captcha pictures and Scout clicks its answers",
-  "Pages open zoomed out (75%, small windows 67%), you see more of them. Settings has the size",
-  "Less text goes to Qwen with every question"
+  "Profiles: kept windows come back with their logins, tabs, device and place",
+  "Bin and older versions, backup and restore in one file",
+  "Cookies in and out, many windows from one table, your own proxies from any country",
+  "Pages see a normal screen size, matching graphics card, memory and processor",
+  "An ad click no longer gets lost when the PC is busy"
  ],
- "at": 1798473855
+ "at": 1798502391
 }
