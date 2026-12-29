@@ -1,11 +1,12 @@
 {
- "version": "1.5.2",
- "file": "Scout-Setup-1.5.2.exe",
- "size": 24736046,
- "sha256": "c8d5c2fd27697292d4d0bb8b158ad9202925ab3a2808341624fdaf627d01f9d1",
+ "version": "1.5.3",
+ "file": "Scout-Setup-1.5.3.exe",
+ "size": 24751114,
+ "sha256": "d539df8c31a913b07ef29bb4df8f5c17664d7fa83b6248191d47d8cacfdfea6d",
  "notes": [
-  "Update goes straight to installing \u2014 no extra 'Install now' step",
-  "Adds a private link to Superbot (stays off until you switch it on)"
+  "Long chats keep going \u2014 Scout sums up the older part instead of making you start a new chat",
+  "Qwen stays calm on Google captchas and reads the picture squares right",
+  "Every window shows its own Chrome version now, not the same one on all of them"
  ],
- "at": 1798569915
+ "at": 1798576236
 }
