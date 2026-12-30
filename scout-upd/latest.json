@@ -1,12 +1,12 @@
 {
- "version": "1.5.5",
- "file": "Scout-Setup-1.5.5.exe",
- "size": 24755268,
- "sha256": "88b333719e9764ecb29e997a987962cb1c6d0a568a2fe2f2512fbf782e1efdf8",
+ "version": "1.5.6",
+ "file": "Scout-Setup-1.5.6.exe",
+ "size": 24765381,
+ "sha256": "2eff030dd623bf3133f74847f1d3bf9055a39f62f66d368845f5e65bdc05ef09",
  "notes": [
-  "Each new window runs on another real Chrome: 157, 158 or 159, from the folder E:\\Chrome (64-bit, signed by Google)",
-  "A window keeps its version: after a relaunch, and when you open a kept window again",
-  "Settings \u203a Chrome shows the versions and has the switch; every window in the list shows its own"
+  "Superbot now works Scout: it gives it jobs, opens it when it is closed, closes its browser windows and closes Scout",
+  "Settings has a new card, Superbot, with a switch and whether it is connected",
+  "The browser windows no longer say Relaunch to update"
  ],
- "at": 1798592184
+ "at": 1798595820
 }
