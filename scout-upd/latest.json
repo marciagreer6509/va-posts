@@ -1,12 +1,13 @@
 {
- "version": "1.5.6",
- "file": "Scout-Setup-1.5.6.exe",
- "size": 24765381,
- "sha256": "2eff030dd623bf3133f74847f1d3bf9055a39f62f66d368845f5e65bdc05ef09",
+ "version": "1.5.7",
+ "file": "Scout-Setup-1.5.7.exe",
+ "size": 24766372,
+ "sha256": "40496540ae4dda1c71b41b753bb87c733946140822947edf41ccdf946874e554",
  "notes": [
-  "Superbot now works Scout: it gives it jobs, opens it when it is closed, closes its browser windows and closes Scout",
-  "Settings has a new card, Superbot, with a switch and whether it is connected",
-  "The browser windows no longer say Relaunch to update"
+  "A new window opens Google first and does its first search about a minute later. Google stopped nearly every window that searched sooner; in our tests on real Google all windows that waited a minute got their results.",
+  "All windows wait side by side, and the row shows the seconds left. The next search in the same window starts at once.",
+  "An empty window opens Google's start page by itself and says when Google is ready.",
+  "Settings, Limits: you can change the minute or switch it off."
  ],
- "at": 1798595820
+ "at": 1798642498
 }
