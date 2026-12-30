@@ -1,14 +1,12 @@
 {
- "version": "1.5.4",
- "file": "Scout-Setup-1.5.4.exe",
- "size": 24752781,
- "sha256": "f160d8c97bf91bae345be6fd0b79479d008e904df751dbfb71158cab0e018e56",
+ "version": "1.5.5",
+ "file": "Scout-Setup-1.5.5.exe",
+ "size": 24755268,
+ "sha256": "88b333719e9764ecb29e997a987962cb1c6d0a568a2fe2f2512fbf782e1efdf8",
  "notes": [
-  "Scout no longer takes the mouse or the focus away from the program you are in, such as Task Manager",
-  "Every window shows your real Chrome version again",
-  "A window you close stays closed",
-  "A window you resize keeps your size",
-  "Ctrl + and Ctrl - zoom work again, and Android windows get past Google's cookie page"
+  "Each new window runs on another real Chrome: 157, 158 or 159, from the folder E:\\Chrome (64-bit, signed by Google)",
+  "A window keeps its version: after a relaunch, and when you open a kept window again",
+  "Settings \u203a Chrome shows the versions and has the switch; every window in the list shows its own"
  ],
- "at": 1798584803
+ "at": 1798592184
 }
